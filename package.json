@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests",
-    "test": "vitest run"
+    "test": "vitest run",
+    "remotion:studio": "remotion studio src/remotion/index.ts",
+    "remotion:still": "remotion still src/remotion/index.ts KlipStashLaunchFilm public/media/klipstash-poster.png --frame=350",
+    "remotion:render": "remotion render src/remotion/index.ts KlipStashLaunchFilm out/klipstash-demo-1080p.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
