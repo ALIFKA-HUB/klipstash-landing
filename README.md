@@ -1,0 +1,59 @@
+# KlipStash Landing Page
+
+Marketing landing page, live in-browser Quick Capture Playground, and interactive 1080p60 Remotion product film for [KlipStash](https://github.com/ALIFKA-HUB/klipstash), the local-first Windows visual research vault.
+
+- Desktop App Repository: https://github.com/ALIFKA-HUB/klipstash
+- Latest Windows Portable Release: https://github.com/ALIFKA-HUB/klipstash/releases/latest
+
+## Key Features
+
+- **Interactive Quick Capture Playground:** Try KlipStash directly in the browser with client-side URL detection, inline `#tag` extraction, GitHub repository smart cards, login-wall resilient Threads `@handle` cards, normalized Duplicate Link Guard alerts, adaptive Masonry vault triage (`Inbox` / `Done` / `Pinned`), and a slide-over detail drawer.
+- **1080p60 Remotion Product Film (`#demo-film`):** Five-scene Full HD (`1920x1080`, `60fps`, `1080` frames / `18.00s`) showcase built with Remotion 4 (`4.0.548`) and embedded via a lazy code-split `@remotion/player` chunk (`RemotionPlayerFrame`). Includes live Dark / Paper Light theme synchronization, muted autoplay with `prefers-reduced-motion` support, interactive timeline scrubbing, and five chapter-jump buttons that seek cleanly past incoming transitions.
+- **Studio Reading Dark & Paper Sand Light Themes:** Eye-comfort Obsidian Charcoal dark default paired with Paper Sand light parity and offline bundled variable fonts (`@fontsource-variable/plus-jakarta-sans` and `@fontsource-variable/jetbrains-mono`).
+
+## Studio Reading Color Tokens
+
+| Role | Studio Dark (`data-theme="dark"`) | Paper Light (`data-theme="light"`) |
+|---|---|---|
+| Canvas | `#141416` | `#F4F2EC` |
+| Surface | `#1C1C20` | `#FBFBF9` |
+| Elevated / Subtle | `#242429` | `#EAE7DF` |
+| Border Subtle | `#2E2E35` | `#DFDCD2` |
+| Primary Text | `#E8E6E1` | `#232220` |
+| Secondary Text | `#9F9DA6` | `#65635D` |
+| Brand Accent | `#E09132` | `#B86B11` |
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Remotion 1080p60 Product Film Commands
+
+All Remotion compositions live under `src/remotion/` and load bundled `@fontsource-variable` fonts offline via `src/remotion/index.ts`.
+
+```bash
+# Open Remotion Studio preview for KlipStashLaunchFilm, KlipStashLaunchFilmLight, and all 5 scenes
+npm run remotion:studio
+
+# Render the 1920x1080 poster still used as the lazy player fallback
+npm run remotion:still
+
+# Render the full 1920x1080 @ 60fps H.264 HD MP4 to out/klipstash-demo-1080p.mp4 (gitignored)
+npm run remotion:render
+
+# List registered Remotion compositions via CLI
+npx remotion compositions src/remotion/index.ts
+```
+
+## Verification & Quality Gates
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+npm audit --omit=dev --audit-level=high
+npm run build
+```
