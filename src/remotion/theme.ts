@@ -115,3 +115,5 @@ export const REMOTION_THEMES: Readonly<Record<Theme, RemotionThemePalette>> = {
 export function getRemotionTheme(theme: Theme): RemotionThemePalette {
   return REMOTION_THEMES[theme]
 }
+
+export const getVideoTheme = getRemotionTheme
