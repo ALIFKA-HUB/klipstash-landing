@@ -3,6 +3,7 @@ import { useTheme } from './hooks/useTheme'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { QuickCapturePlayground } from './components/QuickCapturePlayground'
+import { RemotionShowcaseSection } from './components/RemotionShowcaseSection'
 import { ScenarioShowcase } from './components/ScenarioShowcase'
 import { PrivacyBackupSection } from './components/PrivacyBackupSection'
 import { DownloadFooter } from './components/DownloadFooter'
@@ -32,6 +33,7 @@ export function App(): ReactElement {
         <HeroSection>
           <QuickCapturePlayground />
         </HeroSection>
+        <RemotionShowcaseSection theme={theme} />
         <ScenarioShowcase />
         <PrivacyBackupSection />
       </main>
