@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
   FILM_CHAPTERS,
+  TRANSITION_FRAMES,
   VIDEO_FPS,
   getTotalFilmDurationInFrames
 } from '../src/remotion/timeline'
 import {
   formatTimecode,
   getActiveChapterForFrame,
+  getChapterSeekFrame,
   getTimelineProgressPercent
 } from '../src/utils/showcase'
 
@@ -39,6 +41,36 @@ describe('getActiveChapterForFrame', () => {
     expect(getActiveChapterForFrame(Number.NaN).id).toBe('hotkey-capture')
     expect(getActiveChapterForFrame(198.9).id).toBe('smart-cards')
     expect(getActiveChapterForFrame(99999).id).toBe('local-privacy')
+  })
+})
+
+describe('getChapterSeekFrame', () => {
+  it('lands chapter 0 at frame 0 and subsequent chapters past incoming transitions', () => {
+    expect(getChapterSeekFrame(FILM_CHAPTERS[0])).toBe(0)
+
+    for (let i = 1; i < FILM_CHAPTERS.length; i += 1) {
+      const chapter = FILM_CHAPTERS[i]
+      const seekFrame = getChapterSeekFrame(chapter)
+      expect(seekFrame).toBe(chapter.startFrame + TRANSITION_FRAMES)
+      expect(getActiveChapterForFrame(seekFrame).id).toBe(chapter.id)
+    }
+
+    expect(getActiveChapterForFrame(getChapterSeekFrame(FILM_CHAPTERS[0])).id).toBe(
+      FILM_CHAPTERS[0].id
+    )
+  })
+
+  it('clamps out-of-bounds synthetic chapters within valid frame bounds', () => {
+    const totalFrames = getTotalFilmDurationInFrames()
+    expect(
+      getChapterSeekFrame({
+        id: 'local-privacy',
+        label: 'Overflow',
+        shortLabel: 'Overflow',
+        startFrame: 5000,
+        durationInFrames: 120
+      })
+    ).toBe(totalFrames - 1)
   })
 })
 
