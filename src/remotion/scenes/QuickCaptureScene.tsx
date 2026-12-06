@@ -151,9 +151,11 @@ const LiveCaptureTypingArea = memo(function LiveCaptureTypingArea({
           lineHeight: 1.4
         }}
       >
-        <span style={{ color: palette.textPrimary }}>{typedUrl}</span>
+        <span style={{ color: palette.textPrimary, whiteSpace: 'pre' }}>{typedUrl}</span>
         {typedTag ? (
-          <span style={{ color: palette.accentText, fontWeight: 600 }}>{typedTag}</span>
+          <span style={{ color: palette.accentText, fontWeight: 600, whiteSpace: 'pre' }}>
+            {typedTag}
+          </span>
         ) : null}
         <span
           aria-hidden="true"

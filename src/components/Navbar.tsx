@@ -11,6 +11,7 @@ export interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '#playground', label: 'Playground' },
+  { href: '#demo-film', label: 'Demo Film' },
   { href: '#scenarios', label: 'Scenarios' },
   { href: '#privacy', label: 'Privacy' }
 ] as const
