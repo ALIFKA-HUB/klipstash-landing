@@ -1,8 +1,22 @@
 import {
   FILM_CHAPTERS,
+  TRANSITION_FRAMES,
   getTotalFilmDurationInFrames,
   type FilmChapter
 } from '../remotion/timeline'
+
+/**
+ * Computes the clean landing frame when clicking a chapter jump button.
+ * Chapter 0 starts at frame 0; subsequent chapters advance past the incoming
+ * TransitionSeries overlap so paused seeks show 100% of the target scene.
+ */
+export function getChapterSeekFrame(chapter: FilmChapter): number {
+  const totalFrames = getTotalFilmDurationInFrames()
+  const maxFrame = Math.max(0, totalFrames - 1)
+  const rawTarget =
+    chapter.startFrame === 0 ? 0 : chapter.startFrame + TRANSITION_FRAMES
+  return Math.min(maxFrame, Math.max(0, rawTarget))
+}
 
 /**
  * Resolves the active storyboard chapter for any playback frame.

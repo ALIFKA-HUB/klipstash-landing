@@ -19,11 +19,13 @@ import {
   VIDEO_FPS,
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
-  getTotalFilmDurationInFrames
+  getTotalFilmDurationInFrames,
+  type FilmChapter
 } from '../remotion/timeline'
 import {
   formatTimecode,
   getActiveChapterForFrame,
+  getChapterSeekFrame,
   getTimelineProgressPercent
 } from '../utils/showcase'
 
@@ -136,11 +138,12 @@ const PlayerControlBar = memo(function PlayerControlBar({
   }, [playerRef])
 
   const handleSeekChapter = useCallback(
-    (startFrame: number): void => {
+    (chapter: FilmChapter): void => {
       const player = playerRef.current
       if (!player) return
-      player.seekTo(startFrame)
-      setCurrentFrame(startFrame)
+      const targetFrame = getChapterSeekFrame(chapter)
+      player.seekTo(targetFrame)
+      setCurrentFrame(targetFrame)
     },
     [playerRef]
   )
@@ -246,7 +249,7 @@ const PlayerControlBar = memo(function PlayerControlBar({
               <button
                 key={chapter.id}
                 type="button"
-                onClick={() => handleSeekChapter(chapter.startFrame)}
+                onClick={() => handleSeekChapter(chapter)}
                 aria-pressed={isActive}
                 title={chapter.label}
                 className={`showcase-chapter-pill ${isActive ? 'is-active' : ''}`}
@@ -321,6 +324,7 @@ export const RemotionPlayerFrame = memo(function RemotionPlayerFrame({
           durationInFrames={TOTAL_FRAMES}
           inputProps={inputProps}
           autoPlay={!prefersReducedMotion}
+          initiallyMuted
           loop
           clickToPlay
           style={PLAYER_STYLE}

@@ -63,32 +63,35 @@ Transitions between all 5 scenes:
 
 ## Multi-PR Execution Roadmap (PR #2 through PR #5)
 
-### PR #2: `feat/remotion-studio-setup` (Foundation & Primitives)
-- **Commit 1:** `chore(remotion): install Remotion 4 stack, config, and 1080p60 film plan`
+### PR #2: `feat/remotion-studio-setup` (Foundation & Primitives) - Merged
+- [x] **Commit 1:** `chore(remotion): install Remotion 4 stack, config, and 1080p60 film plan`
   - Exact-pinned `remotion`, `@remotion/player`, `@remotion/cli`, `@remotion/transitions` (`4.0.548`).
   - `remotion.config.ts` (`Config.setVideoImageFormat('png')`, `Config.setOverwriteOutput(true)`), `out/` in `.gitignore`, and this plan document.
-- **Commit 2:** `feat(remotion): add Studio Reading video theme tokens and 60fps timeline constants`
-  - `src/remotion/theme.ts`: typed Dark & Light palette tokens + font stack constants.
+- [x] **Commit 2:** `feat(remotion): add Studio Reading video theme tokens and 60fps timeline constants`
+  - `src/remotion/theme.ts`: typed Dark & Light palette tokens (`getRemotionTheme` / `getVideoTheme`) + font stack constants.
   - `src/remotion/timeline.ts`: `VIDEO_WIDTH`, `VIDEO_HEIGHT`, `VIDEO_FPS`, `TRANSITION_FRAMES`, `SCENE_DURATIONS`, `FILM_CHAPTERS`, and `getTotalFilmDurationInFrames()`.
-- **Commit 3:** `feat(remotion): add StudioCanvas backdrop and animated BrandMark primitive`
+- [x] **Commit 3:** `feat(remotion): add StudioCanvas backdrop and animated BrandMark primitive`
   - `src/remotion/primitives/StudioCanvas.tsx`
   - `src/remotion/primitives/AnimatedBrandMark.tsx`
-- **Commit 4:** `feat(remotion): add KeycapSpring and frosted-glass SpotlightShell primitives`
+- [x] **Commit 4:** `feat(remotion): add KeycapSpring and frosted-glass SpotlightShell primitives`
   - `src/remotion/primitives/KeycapSpring.tsx`
   - `src/remotion/primitives/SpotlightShell.tsx`
-- **Commit 5:** `feat(remotion): add SmartCardMotion primitives for HD GitHub, Threads, and Vault cards`
+- [x] **Commit 5:** `feat(remotion): add SmartCardMotion primitives for HD GitHub, Threads, and Vault cards`
   - `src/remotion/primitives/SmartCardMotion.tsx`
 
-### PR #3: `feat/remotion-film-scenes` (5 Scenes, Root Composition & Studio Entry)
-- Build Scene 1 through Scene 5 (`src/remotion/scenes/HotkeyCaptureScene.tsx`, `SmartCardsScene.tsx`, `DuplicateGuardScene.tsx`, `VaultTriageScene.tsx`, `LocalPrivacyScene.tsx`).
-- Wire `src/remotion/KlipStashFilm.tsx` using `<TransitionSeries>` and `FILM_CHAPTERS`.
-- Register `src/remotion/Root.tsx` and `src/remotion/index.ts` for `npx remotion studio` and headless MP4 rendering (`KlipStashFilmDark`, `KlipStashFilmLight`, plus standalone scene compositions).
-- Add unit tests verifying timeline math (`getTotalFilmDurationInFrames() === 1080`) and chapter alignment.
+### PR #3: `feat/remotion-hd-product-film` (5 Scenes, Root Composition & Studio Entry) - Merged
+- [x] Built Scene 1 through Scene 5 (`src/remotion/scenes/IntroHotkeyScene.tsx`, `QuickCaptureScene.tsx`, `DuplicateGuardScene.tsx`, `VaultTriageScene.tsx`, `LocalPrivacyOutroScene.tsx`).
+- [x] Wired `src/remotion/KlipStashLaunchFilm.tsx` using `<TransitionSeries>` (`18`-frame transitions, exact `1080`-frame / `18.00s` duration at `60fps`).
+- [x] Registered `src/remotion/Root.tsx` and offline-font `src/remotion/index.ts` (`KlipStashLaunchFilm`, `KlipStashLaunchFilmLight`, plus 5 standalone scene compositions under `Scenes`), verified via `npx remotion compositions src/remotion/index.ts`.
+- [x] Added unit tests in `tests/remotionTimeline.test.ts` validating `1920x1080@60fps`, `1080`-frame timeline continuity, and Dark/Light theme token parity.
 
-### PR #4: `feat/landing-film-player` (Interactive Landing Page Showcase)
-- Build `src/components/ProductFilmShowcase.tsx` embedding `@remotion/player` (`<Player>`) with lazy code-splitting, live sync to the landing page `theme` (`dark` / `light`), interactive chapter jump pills driven by `FILM_CHAPTERS`, play/pause + keyboard controls, and `prefers-reduced-motion` static poster behavior.
-- Integrate into `src/App.tsx` with clean layout cadence and consistent Studio Reading chrome.
+### PR #4: `feat/landing-remotion-showcase` (Interactive Landing Page Showcase) - Merged
+- [x] Built `src/utils/showcase.ts`, `src/components/RemotionPlayerFrame.tsx`, and lazy-loaded `src/components/RemotionShowcaseSection.tsx` embedding `@remotion/player` in a dedicated async Vite chunk with live Dark/Paper Light theme sync, chapter scrubber, and `prefers-reduced-motion` support.
+- [x] Added `remotion:studio`, `remotion:still`, and `remotion:render` scripts; rendered `public/media/klipstash-poster.png` (`1920x1080`, frame 350) and local `out/klipstash-demo-1080p.mp4` (`1920x1080` @ `60fps`, H.264 CRF 18, gitignored).
+- [x] Wired `#demo-film` into `src/App.tsx`, `src/components/Navbar.tsx`, and `src/styles/global.css`, plus `tests/showcase.test.ts`.
 
-### PR #5: `chore/remotion-qa-polish` (Visual QA, Headless Render Verification & Performance)
-- Verify headless frame rendering via `npx remotion still` across both Dark and Light themes at key timestamps across all 5 chapters.
-- Audit bundle splitting (confirm `@remotion/player` chunks cleanly without blocking initial LCP), verify zero em-dashes, pass `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`.
+### PR #5: `feat/landing-qa-and-docs` (Browser QA Fixes, Security Audit & Docs) - Completed
+- [x] Passed `initiallyMuted` to `<Player>` in `src/components/RemotionPlayerFrame.tsx` to eliminate browser autoplay warnings and unblock manual Play under `prefers-reduced-motion: reduce`.
+- [x] Added `getChapterSeekFrame(chapter)` in `src/utils/showcase.ts` (+ tests in `tests/showcase.test.ts`) so chapter buttons seek past incoming 18-frame transitions cleanly.
+- [x] Moved `@remotion/cli` to `devDependencies` so `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities.
+- [x] Added root `README.md` and finalized this implementation record.
