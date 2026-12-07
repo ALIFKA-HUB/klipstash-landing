@@ -1,5 +1,6 @@
 import { type CSSProperties, type ReactElement } from 'react'
 import { useTheme } from './hooks/useTheme'
+import { AtmosphericBackdrop } from './components/AtmosphericBackdrop'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { QuickCapturePlayground } from './components/QuickCapturePlayground'
@@ -7,21 +8,29 @@ import { RemotionShowcaseSection } from './components/RemotionShowcaseSection'
 import { ScenarioShowcase } from './components/ScenarioShowcase'
 import { PrivacyBackupSection } from './components/PrivacyBackupSection'
 import { DownloadFooter } from './components/DownloadFooter'
+import { Z_INDEX } from './types'
 
 const SKIP_LINK_STYLE: CSSProperties = {
   backgroundColor: 'var(--btn-primary-bg)',
-  color: 'var(--btn-primary-fg)'
+  color: 'var(--btn-primary-fg)',
+  zIndex: Z_INDEX.toast
 }
 
-/** Root KlipStash landing page composition with semantic landmarks and theme management. */
+const CONTENT_LAYER_STYLE: CSSProperties = {
+  zIndex: Z_INDEX.content
+}
+
+/** Root KlipStash landing page composition with atmospheric backdrop, landmarks, and theme sync. */
 export function App(): ReactElement {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <div className="flex min-h-[100dvh] flex-col">
+    <div className="relative isolate flex min-h-[100dvh] flex-col">
+      <AtmosphericBackdrop />
+
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:px-3 focus:py-2 focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:rounded-full focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
         style={SKIP_LINK_STYLE}
       >
         Skip to content
@@ -29,7 +38,7 @@ export function App(): ReactElement {
 
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="relative flex-1" style={CONTENT_LAYER_STYLE}>
         <HeroSection>
           <QuickCapturePlayground />
         </HeroSection>
@@ -38,7 +47,9 @@ export function App(): ReactElement {
         <PrivacyBackupSection />
       </main>
 
-      <DownloadFooter />
+      <div className="relative" style={CONTENT_LAYER_STYLE}>
+        <DownloadFooter />
+      </div>
     </div>
   )
 }

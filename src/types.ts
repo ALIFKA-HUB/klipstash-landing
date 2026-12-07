@@ -115,9 +115,12 @@ export const EXTERNAL_URLS = {
 } as const
 
 export const Z_INDEX = {
-  base: 0,
+  backdrop: 0,
+  content: 10,
   stickyNav: 30,
+  mobileMenu: 35,
   drawerBackdrop: 40,
   drawerPanel: 45,
+  grainOverlay: 48,
   toast: 50
 } as const

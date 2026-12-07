@@ -1,12 +1,12 @@
 import { memo, type ReactElement, type ReactNode } from 'react'
 import {
   Database,
-  Download,
-  FolderArchive,
-  HardDrive,
-  PackageCheck,
+  DownloadSimple,
+  FileZip,
+  HardDrives,
+  Package,
   Shield
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import {
   AbsoluteFill,
   Easing,
@@ -225,7 +225,7 @@ const LocalArchitectureStage = memo(function LocalArchitectureStage({
             color: palette.accentText
           }}
         >
-          <Shield size={16} strokeWidth={1.75} />
+          <Shield size={16} weight="light" />
           <span>100% Local-First Architecture</span>
         </div>
 
@@ -263,7 +263,7 @@ const LocalArchitectureStage = memo(function LocalArchitectureStage({
       >
         <ArchCard
           theme={theme}
-          icon={<Database size={22} strokeWidth={1.75} />}
+          icon={<Database size={22} weight="light" />}
           pathBadge="vault.db"
           title="Embedded SQLite WASM"
           description="Notes, normalized URLs, tags, and FTS5 search indexes live in one clean local database file."
@@ -273,7 +273,7 @@ const LocalArchitectureStage = memo(function LocalArchitectureStage({
         />
         <ArchCard
           theme={theme}
-          icon={<HardDrive size={22} strokeWidth={1.75} />}
+          icon={<HardDrives size={22} weight="light" />}
           pathBadge="attachments/"
           title="Native Image & File Folder"
           description="Pasted screenshots and clipped media stay readable as standard files alongside your database."
@@ -282,7 +282,7 @@ const LocalArchitectureStage = memo(function LocalArchitectureStage({
         />
         <ArchCard
           theme={theme}
-          icon={<FolderArchive size={22} strokeWidth={1.75} />}
+          icon={<FileZip size={22} weight="light" />}
           pathBadge="backup.zip"
           title="One-Click .zip Export & Import"
           description="Bundle vault.db and attachments/ into a portable archive for instant backup or transfer."
@@ -291,7 +291,7 @@ const LocalArchitectureStage = memo(function LocalArchitectureStage({
         />
         <ArchCard
           theme={theme}
-          icon={<PackageCheck size={22} strokeWidth={1.75} />}
+          icon={<Package size={22} weight="light" />}
           pathBadge="KlipStash-Portable.exe"
           title="Windows Portable Executable"
           description="Run directly on Windows without admin elevation, forced cloud sign-in, or background updaters."
@@ -419,7 +419,7 @@ const BrandOutroLockup = memo(function BrandOutroLockup({
             boxShadow: palette.shadowCard
           }}
         >
-          <Download size={19} strokeWidth={2} />
+          <DownloadSimple size={19} weight="light" />
           <span>Download for Windows</span>
         </div>
 

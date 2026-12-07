@@ -1,5 +1,5 @@
 import { memo, type CSSProperties, type ReactElement } from 'react'
-import { AlertTriangle, ArrowRight, ArrowUpRight, Check, Copy, Pin } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Copy, PushPin, Warning } from '@phosphor-icons/react'
 import { DEMO_LAYOUT_WIREFRAME_URI, SCENARIO_SHOWCASE_LINKS } from '../data/demoNotes'
 import { getSafeImageSrc } from '../utils/parsers'
 import { SmartLinkCard } from './SmartLinkCard'
@@ -123,9 +123,9 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
 
           <div className="rounded-xl border p-4" style={DUPLICATE_BANNER_STYLE}>
             <div className="flex items-start gap-2.5">
-              <AlertTriangle
+              <Warning
                 size={16}
-                strokeWidth={1.75}
+                weight="light"
                 className="mt-0.5 shrink-0"
                 style={ACCENT_TEXT_STYLE}
                 aria-hidden="true"
@@ -146,7 +146,7 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                 style={OPEN_EXISTING_CHIP_STYLE}
               >
                 Open Existing
-                <ArrowUpRight size={11} strokeWidth={1.75} aria-hidden="true" />
+                <ArrowUpRight size={11} weight="light" aria-hidden="true" />
               </span>
             </div>
           </div>
@@ -186,7 +186,7 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                 <span className="flex items-center gap-2 font-medium" style={TEXT_PRIMARY_STYLE}>
                   <Check
                     size={14}
-                    strokeWidth={1.75}
+                    weight="light"
                     style={ACCENT_TEXT_STYLE}
                     aria-hidden="true"
                   />
@@ -197,7 +197,7 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                   style={TEXT_MUTED_STYLE}
                 >
                   <span>Inbox</span>
-                  <ArrowRight size={11} strokeWidth={1.75} aria-hidden="true" />
+                  <ArrowRight size={11} weight="light" aria-hidden="true" />
                   <span>Done</span>
                 </span>
               </div>
@@ -205,7 +205,7 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                 <span className="flex items-center gap-2 font-medium" style={TEXT_PRIMARY_STYLE}>
                   <Copy
                     size={14}
-                    strokeWidth={1.75}
+                    weight="light"
                     style={TEXT_SECONDARY_STYLE}
                     aria-hidden="true"
                   />
@@ -217,9 +217,9 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
               </div>
               <div className="surface-subtle flex items-center justify-between rounded-lg px-3 py-2 text-xs">
                 <span className="flex items-center gap-2 font-medium" style={TEXT_PRIMARY_STYLE}>
-                  <Pin
+                  <PushPin
                     size={14}
-                    strokeWidth={1.75}
+                    weight="light"
                     style={TEXT_SECONDARY_STYLE}
                     aria-hidden="true"
                   />

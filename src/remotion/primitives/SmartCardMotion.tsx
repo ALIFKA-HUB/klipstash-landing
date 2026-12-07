@@ -1,14 +1,14 @@
 import { memo, type CSSProperties, type ReactElement, type ReactNode } from 'react'
 import {
-  AtSign,
+  ArrowSquareOut,
+  At,
   Check,
-  ExternalLink,
   GitBranch,
-  Inbox,
-  Pin,
+  PushPin,
   ShieldCheck,
-  Star
-} from 'lucide-react'
+  Star,
+  Tray
+} from '@phosphor-icons/react'
 import {
   Easing,
   Interactive,
@@ -115,7 +115,7 @@ const GitHubSmartCardInner = memo(function GitHubSmartCardInner({
         >
           <GitBranch
             size={18}
-            strokeWidth={1.75}
+            weight="light"
             color={palette.accentText}
             style={{ flexShrink: 0 }}
           />
@@ -162,7 +162,7 @@ const GitHubSmartCardInner = memo(function GitHubSmartCardInner({
             })
           }}
         >
-          <Star size={13} strokeWidth={1.75} />
+          <Star size={13} weight="light" />
           <span>{stars}</span>
         </div>
       </div>
@@ -207,7 +207,7 @@ const GitHubSmartCardInner = memo(function GitHubSmartCardInner({
 
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <span>github.com</span>
-          <ExternalLink size={14} strokeWidth={1.75} />
+          <ArrowSquareOut size={14} weight="light" />
         </div>
       </div>
     </Interactive.Div>
@@ -344,9 +344,9 @@ const ThreadsSmartCardInner = memo(function ThreadsSmartCardInner({
             minWidth: 0
           }}
         >
-          <AtSign
+          <At
             size={17}
-            strokeWidth={1.75}
+            weight="light"
             color={palette.accentText}
             style={{ flexShrink: 0 }}
           />
@@ -425,7 +425,7 @@ const ThreadsSmartCardInner = memo(function ThreadsSmartCardInner({
           )
         }}
       >
-        <ShieldCheck size={15} strokeWidth={1.75} color={palette.accentText} />
+        <ShieldCheck size={15} weight="light" color={palette.accentText} />
         <span>{statusNote}</span>
       </div>
 
@@ -442,7 +442,7 @@ const ThreadsSmartCardInner = memo(function ThreadsSmartCardInner({
         }}
       >
         <span>{domain}</span>
-        <ExternalLink size={14} strokeWidth={1.75} />
+        <ArrowSquareOut size={14} weight="light" />
       </div>
     </Interactive.Div>
   )
@@ -602,7 +602,7 @@ const VaultStatusBadge = memo(function VaultStatusBadge({
           })
         }}
       >
-        <Inbox size={13} strokeWidth={1.75} />
+        <Tray size={13} weight="light" />
         <span>Inbox</span>
       </span>
 
@@ -624,7 +624,7 @@ const VaultStatusBadge = memo(function VaultStatusBadge({
           })
         }}
       >
-        <Check size={14} strokeWidth={2} />
+        <Check size={14} weight="light" />
         <span>Done</span>
       </span>
     </div>
@@ -759,7 +759,7 @@ const VaultNoteCardInner = memo(function VaultNoteCardInner({
                 color: palette.accentText
               }}
             >
-              <Pin size={13} strokeWidth={1.75} />
+              <PushPin size={13} weight="light" />
             </span>
           ) : null}
         </div>

@@ -3,15 +3,15 @@ import { TransitionSeries, linearTiming } from '@remotion/transitions'
 import { fade } from '@remotion/transitions/fade'
 import { slide } from '@remotion/transitions/slide'
 import {
-  AlertTriangle,
   ArrowUpRight,
   Database,
-  Download,
-  FolderArchive,
+  DownloadSimple,
+  FileZip,
   GitBranch,
   Hash,
-  PackageCheck
-} from 'lucide-react'
+  Package,
+  Warning
+} from '@phosphor-icons/react'
 import {
   AbsoluteFill,
   Easing,
@@ -513,7 +513,7 @@ const SquareSpotlightBody = memo(function SquareSpotlightBody({
               })
             }}
           >
-            <GitBranch size={13} strokeWidth={1.8} color={palette.accentText} />
+            <GitBranch size={13} weight="light" color={palette.accentText} />
             <span>GitHub</span>
           </span>
           <span
@@ -536,7 +536,7 @@ const SquareSpotlightBody = memo(function SquareSpotlightBody({
               })
             }}
           >
-            <Hash size={12} strokeWidth={1.8} />
+            <Hash size={12} weight="light" />
             <span>ai-sdk</span>
           </span>
         </div>
@@ -632,7 +632,7 @@ const SquareSpotlightBody = memo(function SquareSpotlightBody({
               color: palette.textPrimary
             }}
           >
-            <AlertTriangle size={18} strokeWidth={2} color={palette.accent} />
+            <Warning size={18} weight="light" color={palette.accent} />
             <span>Already saved 2d ago</span>
           </div>
           <span
@@ -675,7 +675,7 @@ const SquareSpotlightBody = memo(function SquareSpotlightBody({
           }}
         >
           <span>Open Existing</span>
-          <ArrowUpRight size={16} strokeWidth={2.2} />
+          <ArrowUpRight size={16} weight="light" />
         </div>
       </Interactive.Div>
     </div>
@@ -795,19 +795,19 @@ const SquareLocalPillars = memo(function SquareLocalPillars({
     {
       badge: 'vault.db',
       label: 'SQLite WASM',
-      icon: <Database size={18} strokeWidth={1.8} />,
+      icon: <Database size={18} weight="light" />,
       accent: true
     },
     {
       badge: 'backup.zip',
       label: '1-Click Backup',
-      icon: <FolderArchive size={18} strokeWidth={1.8} />,
+      icon: <FileZip size={18} weight="light" />,
       accent: false
     },
     {
       badge: 'Portable .exe',
       label: 'Zero Accounts',
-      icon: <PackageCheck size={18} strokeWidth={1.8} />,
+      icon: <Package size={18} weight="light" />,
       accent: true
     }
   ]
@@ -1023,7 +1023,7 @@ const SquareClosingCtaBar = memo(function SquareClosingCtaBar({
           )
         }}
       >
-        <Download size={20} strokeWidth={2.2} />
+        <DownloadSimple size={20} weight="light" />
         <span>Download for Windows</span>
       </div>
     </Interactive.Div>

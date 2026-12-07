@@ -1,15 +1,15 @@
 import { memo, type ReactElement } from 'react'
 import {
   Check,
-  CheckCircle2,
+  CheckCircle,
   FolderOpen,
-  Inbox,
-  Layers,
-  Pin,
-  Search,
-  Sparkles,
+  MagnifyingGlass,
+  PushPin,
+  Sparkle,
+  Stack,
+  Tray,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import {
   Easing,
   Interactive,
@@ -161,7 +161,7 @@ const VaultLeftRail = memo(function VaultLeftRail({
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            <Inbox size={15} strokeWidth={1.75} />
+            <Tray size={15} weight="light" />
             <span>Inbox</span>
           </span>
           <AnimatedCounter
@@ -185,7 +185,7 @@ const VaultLeftRail = memo(function VaultLeftRail({
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            <Layers size={15} strokeWidth={1.75} />
+            <Stack size={15} weight="light" />
             <span>All Notes</span>
           </span>
           <span style={{ fontFamily: FONT_MONO, fontSize: 13.5, color: palette.textMuted }}>
@@ -207,7 +207,7 @@ const VaultLeftRail = memo(function VaultLeftRail({
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            <CheckCircle2 size={15} strokeWidth={1.75} color={doneCountColor} />
+            <CheckCircle size={15} weight="light" color={doneCountColor} />
             <span>Done</span>
           </span>
           <AnimatedCounter
@@ -231,7 +231,7 @@ const VaultLeftRail = memo(function VaultLeftRail({
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            <Pin size={15} strokeWidth={1.75} />
+            <PushPin size={15} weight="light" />
             <span>Pinned</span>
           </span>
           <span style={{ fontFamily: FONT_MONO, fontSize: 13.5, color: palette.textMuted }}>
@@ -262,7 +262,7 @@ const VaultLeftRail = memo(function VaultLeftRail({
                 color: palette.textSecondary
               }}
             >
-              <FolderOpen size={13} strokeWidth={1.75} color={palette.textMuted} />
+              <FolderOpen size={13} weight="light" color={palette.textMuted} />
               <span>{src}</span>
             </div>
           ))}
@@ -519,7 +519,7 @@ const AdaptiveMasonryWorkspace = memo(function AdaptiveMasonryWorkspace({
             }}
           >
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-              <Sparkles size={16} strokeWidth={1.75} color={palette.accentText} />
+              <Sparkle size={16} weight="light" color={palette.accentText} />
               <span
                 style={{
                   fontFamily: FONT_MONO,
@@ -544,7 +544,7 @@ const AdaptiveMasonryWorkspace = memo(function AdaptiveMasonryWorkspace({
                 color: palette.textSecondary
               }}
             >
-              <X size={15} strokeWidth={1.75} />
+              <X size={15} weight="light" />
             </div>
           </div>
 
@@ -680,7 +680,7 @@ const AdaptiveMasonryWorkspace = memo(function AdaptiveMasonryWorkspace({
                 })
               }}
             >
-              <Check size={16} strokeWidth={2.2} />
+              <Check size={16} weight="light" />
               <span>Marked Done</span>
             </span>
           </div>
@@ -817,7 +817,7 @@ export const VaultTriageScene = memo(function VaultTriageScene({
                 color: palette.textMuted
               }}
             >
-              <Search size={15} strokeWidth={1.75} />
+              <MagnifyingGlass size={15} weight="light" />
               <span>Search notes, domains, or #tags...</span>
             </span>
             <kbd

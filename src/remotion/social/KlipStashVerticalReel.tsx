@@ -3,16 +3,16 @@ import { TransitionSeries, linearTiming } from '@remotion/transitions'
 import { fade } from '@remotion/transitions/fade'
 import { slide } from '@remotion/transitions/slide'
 import {
-  AlertTriangle,
   ArrowUpRight,
-  AtSign,
+  At,
   Database,
-  Download,
-  FolderArchive,
+  DownloadSimple,
+  FileZip,
   GitBranch,
   Hash,
-  ShieldCheck
-} from 'lucide-react'
+  ShieldCheck,
+  Warning
+} from '@phosphor-icons/react'
 import {
   AbsoluteFill,
   Easing,
@@ -552,7 +552,7 @@ const ReelSpotlightTypingAndGuard = memo(function ReelSpotlightTypingAndGuard({
               })
             }}
           >
-            <GitBranch size={16} strokeWidth={1.8} color={palette.accentText} />
+            <GitBranch size={16} weight="light" color={palette.accentText} />
             <span>GitHub</span>
           </div>
 
@@ -582,7 +582,7 @@ const ReelSpotlightTypingAndGuard = memo(function ReelSpotlightTypingAndGuard({
               })
             }}
           >
-            <Hash size={14} strokeWidth={1.8} />
+            <Hash size={14} weight="light" />
             <span>ai-sdk</span>
           </div>
         </div>
@@ -662,7 +662,7 @@ const ReelSpotlightTypingAndGuard = memo(function ReelSpotlightTypingAndGuard({
               color: palette.textPrimary
             }}
           >
-            <AlertTriangle size={20} strokeWidth={2} color={palette.accent} />
+            <Warning size={20} weight="light" color={palette.accent} />
             <span>Already saved 2d ago</span>
           </div>
           <span
@@ -705,7 +705,7 @@ const ReelSpotlightTypingAndGuard = memo(function ReelSpotlightTypingAndGuard({
           }}
         >
           <span>Open Existing</span>
-          <ArrowUpRight size={17} strokeWidth={2.2} />
+          <ArrowUpRight size={17} weight="light" />
         </div>
       </Interactive.Div>
     </div>
@@ -766,7 +766,7 @@ const ReelThreadsResilientBar = memo(function ReelThreadsResilientBar({
             flexShrink: 0
           }}
         >
-          <AtSign size={20} strokeWidth={2} />
+          <At size={20} weight="light" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -823,7 +823,7 @@ const ReelThreadsResilientBar = memo(function ReelThreadsResilientBar({
           flexShrink: 0
         }}
       >
-        <ShieldCheck size={15} strokeWidth={1.8} />
+        <ShieldCheck size={15} weight="light" />
         <span>403 Safe</span>
       </div>
     </Interactive.Div>
@@ -991,7 +991,7 @@ const ReelLocalStorageBadges = memo(function ReelLocalStorageBadges({
             flexShrink: 0
           }}
         >
-          <Database size={21} strokeWidth={1.8} />
+          <Database size={21} weight="light" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <span
@@ -1042,7 +1042,7 @@ const ReelLocalStorageBadges = memo(function ReelLocalStorageBadges({
             flexShrink: 0
           }}
         >
-          <FolderArchive size={21} strokeWidth={1.8} />
+          <FileZip size={21} weight="light" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <span
@@ -1185,7 +1185,7 @@ const ReelClosingCtaCard = memo(function ReelClosingCtaCard({
           )
         }}
       >
-        <Download size={24} strokeWidth={2.2} />
+        <DownloadSimple size={24} weight="light" />
         <span>Download for Windows</span>
       </div>
 
