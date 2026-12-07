@@ -5,8 +5,11 @@
   --bg-surface: #fbfbf9;
   --bg-subtle: #eae7df;
   --bg-elevated: #ffffff;
-  --bg-popup-glass: rgba(251, 251, 249, 0.88);
-  --bg-nav-glass: rgba(244, 242, 236, 0.86);
+  --bg-popup-glass: rgba(251, 251, 249, 0.94);
+  --bg-nav-glass: rgba(251, 251, 249, 0.78);
+  --bg-mobile-menu: rgba(244, 242, 236, 0.92);
+  --bg-bezel-shell: rgba(35, 34, 32, 0.035);
+  --border-bezel-outer: rgba(35, 34, 32, 0.08);
   --border-subtle: #dfdcd2;
   --border-strong: #cbc6b8;
   --text-primary: #232220;
@@ -19,10 +22,20 @@
   --btn-primary-bg: #9a570b;
   --btn-primary-bg-hover: #b86b11;
   --btn-primary-fg: #fbfbf9;
+  --btn-icon-well-primary: rgba(251, 251, 249, 0.18);
+  --btn-icon-well-secondary: rgba(35, 34, 32, 0.06);
   --danger: #c43d3d;
   --danger-soft: rgba(196, 61, 61, 0.11);
   --shadow-card: 0 1px 2px rgba(35, 34, 20, 0.04), 0 8px 22px rgba(35, 34, 32, 0.04);
-  --shadow-popup: 0 20px 56px rgba(35, 34, 32, 0.16);
+  --shadow-popup: 0 20px 56px rgba(35, 34, 32, 0.14);
+  --shadow-bezel-core: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 18px 44px -16px rgba(35, 34, 32, 0.08);
+  --shadow-nav-island: inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 32px -10px rgba(35, 34, 32, 0.12);
+  --atmo-spotlight-hero: rgba(184, 107, 17, 0.1);
+  --atmo-spotlight-secondary: rgba(154, 87, 11, 0.06);
+  --atmo-grid-line: rgba(35, 34, 32, 0.055);
+  --atmo-rail-line: rgba(35, 34, 32, 0.075);
   --font-sans: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, monospace;
 }
@@ -34,8 +47,11 @@
   --bg-surface: #1c1c20;
   --bg-subtle: #242429;
   --bg-elevated: #242429;
-  --bg-popup-glass: rgba(24, 24, 28, 0.86);
-  --bg-nav-glass: rgba(20, 20, 22, 0.86);
+  --bg-popup-glass: rgba(28, 28, 32, 0.94);
+  --bg-nav-glass: rgba(24, 24, 28, 0.76);
+  --bg-mobile-menu: rgba(20, 20, 22, 0.9);
+  --bg-bezel-shell: rgba(255, 255, 255, 0.03);
+  --border-bezel-outer: rgba(255, 255, 255, 0.085);
   --border-subtle: #2e2e35;
   --border-strong: #3f3f49;
   --text-primary: #e8e6e1;
@@ -48,8 +64,18 @@
   --btn-primary-bg: #e09132;
   --btn-primary-bg-hover: #e8a44f;
   --btn-primary-fg: #141416;
+  --btn-icon-well-primary: rgba(20, 20, 22, 0.14);
+  --btn-icon-well-secondary: rgba(255, 255, 255, 0.08);
   --danger: #e26d6d;
   --danger-soft: rgba(226, 109, 109, 0.14);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.34), 0 8px 24px rgba(0, 0, 0, 0.22);
   --shadow-popup: 0 24px 64px rgba(0, 0, 0, 0.62);
+  --shadow-bezel-core: inset 0 1px 1px rgba(255, 255, 255, 0.09),
+    0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  --shadow-nav-island: inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 18px 42px -12px rgba(0, 0, 0, 0.62);
+  --atmo-spotlight-hero: rgba(224, 145, 50, 0.14);
+  --atmo-spotlight-secondary: rgba(235, 176, 99, 0.07);
+  --atmo-grid-line: rgba(232, 230, 225, 0.042);
+  --atmo-rail-line: rgba(232, 230, 225, 0.065);
 }
