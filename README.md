@@ -1,5 +1,7 @@
 # KlipStash Landing Page
 
+[![Landing Page CI](https://github.com/ALIFKA-HUB/klipstash-landing/actions/workflows/ci.yml/badge.svg)](https://github.com/ALIFKA-HUB/klipstash-landing/actions/workflows/ci.yml)
+
 Marketing landing page, live in-browser Quick Capture Playground, and interactive 1080p60 Remotion product film for [KlipStash](https://github.com/ALIFKA-HUB/klipstash), the local-first Windows visual research vault.
 
 - Desktop App Repository: https://github.com/ALIFKA-HUB/klipstash
@@ -65,12 +67,24 @@ npm run remotion:render
 npx remotion compositions src/remotion/index.ts
 ```
 
+## Deployment (Vercel & GitHub Pages)
+
+- **Vercel (Root Path `/`):** `vercel.json` configures the Vite preset, immutable `Cache-Control` for `/assets/*`, and strict security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`). Connect the repository in Vercel with the default `npm run build` command and `dist` output directory.
+- **GitHub Pages (Subpath `/klipstash-landing/`):** `vite.config.ts` reads `VITE_BASE_PATH` (default `/`), and `RemotionShowcaseSection` resolves poster media via `import.meta.env.BASE_URL`. To test a subpath build locally:
+
+```bash
+VITE_BASE_PATH=/klipstash-landing/ npm run build
+```
+
+`.github/workflows/deploy-pages.yml` builds and validates the subpath bundle on every push to `main`. Artifact upload and Pages deployment activate automatically once GitHub Pages is enabled and repository variable `ENABLE_GITHUB_PAGES` is set to `true` (or when triggered manually via `workflow_dispatch`).
+
 ## Verification & Quality Gates
 
 ```bash
 npm test
 npm run typecheck
 npm run lint
+npm run check:copy
 npm audit --omit=dev --audit-level=high
 npm run build
 ```
