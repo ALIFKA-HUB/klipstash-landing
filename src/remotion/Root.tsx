@@ -6,10 +6,12 @@ import { IntroHotkeyScene } from './scenes/IntroHotkeyScene'
 import { LocalPrivacyOutroScene } from './scenes/LocalPrivacyOutroScene'
 import { QuickCaptureScene } from './scenes/QuickCaptureScene'
 import { VaultTriageScene } from './scenes/VaultTriageScene'
+import { KlipStashSquareCut } from './social/KlipStashSquareCut'
+import { KlipStashVerticalReel } from './social/KlipStashVerticalReel'
 
 /**
- * Remotion Studio root registering the 1080p60 KlipStash launch films (Dark & Paper Light)
- * plus standalone scene compositions with inline source-editable metadata.
+ * Remotion Studio root registering the 1080p60 KlipStash launch films (Dark & Paper Light),
+ * standalone scene compositions, and 9:16 + 1:1 social launch cuts with inline editable metadata.
  */
 export function RemotionRoot(): ReactElement {
   return (
@@ -75,6 +77,26 @@ export function RemotionRoot(): ReactElement {
           durationInFrames={228}
           fps={60}
           width={1920}
+          height={1080}
+          defaultProps={{ theme: 'dark' }}
+        />
+      </Folder>
+      <Folder name="Social">
+        <Composition
+          id="KlipStashVerticalReel"
+          component={KlipStashVerticalReel}
+          durationInFrames={720}
+          fps={60}
+          width={1080}
+          height={1920}
+          defaultProps={{ theme: 'dark' }}
+        />
+        <Composition
+          id="KlipStashSquareCut"
+          component={KlipStashSquareCut}
+          durationInFrames={720}
+          fps={60}
+          width={1080}
           height={1080}
           defaultProps={{ theme: 'dark' }}
         />

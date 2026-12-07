@@ -54,7 +54,7 @@ npm run dev
 All Remotion compositions live under `src/remotion/` and load bundled `@fontsource-variable` fonts offline via `src/remotion/index.ts`.
 
 ```bash
-# Open Remotion Studio preview for KlipStashLaunchFilm, KlipStashLaunchFilmLight, and all 5 scenes
+# Open Remotion Studio preview for all 9 compositions (16:9 launch films, 5 scenes, and 9:16 + 1:1 social cuts)
 npm run remotion:studio
 
 # Render the 1920x1080 poster still used as the lazy player fallback
@@ -63,7 +63,15 @@ npm run remotion:still
 # Render the full 1920x1080 @ 60fps H.264 HD MP4 to out/klipstash-demo-1080p.mp4 (gitignored)
 npm run remotion:render
 
-# List registered Remotion compositions via CLI
+# Render 9:16 Vertical Reel (1080x1920 @ 60fps, 12.00s) for Reels, Shorts, and TikTok
+npm run remotion:render:vertical
+npm run remotion:still:vertical
+
+# Render 1:1 Square Cut (1080x1080 @ 60fps, 12.00s) for Threads, X, and LinkedIn
+npm run remotion:render:square
+npm run remotion:still:square
+
+# List all 9 registered Remotion compositions via CLI
 npx remotion compositions src/remotion/index.ts
 ```
 

@@ -14,7 +14,11 @@
     "test": "vitest run",
     "remotion:studio": "remotion studio src/remotion/index.ts",
     "remotion:still": "remotion still src/remotion/index.ts KlipStashLaunchFilm public/media/klipstash-poster.png --frame=350",
-    "remotion:render": "remotion render src/remotion/index.ts KlipStashLaunchFilm out/klipstash-demo-1080p.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+    "remotion:render": "remotion render src/remotion/index.ts KlipStashLaunchFilm out/klipstash-demo-1080p.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "remotion:render:vertical": "remotion render src/remotion/index.ts KlipStashVerticalReel out/klipstash-reel-9x16-1080x1920.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "remotion:render:square": "remotion render src/remotion/index.ts KlipStashSquareCut out/klipstash-square-1x1-1080x1080.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "remotion:still:vertical": "remotion still src/remotion/index.ts KlipStashVerticalReel out/klipstash-reel-preview.png --frame=340",
+    "remotion:still:square": "remotion still src/remotion/index.ts KlipStashSquareCut out/klipstash-square-preview.png --frame=340"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
