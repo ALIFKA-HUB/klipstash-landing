@@ -13,6 +13,7 @@ import {
 import { Player, type CallbackListener, type PlayerRef } from '@remotion/player'
 import { ArrowCounterClockwise, Pause, Play } from '@phosphor-icons/react'
 import type { Theme } from '../types'
+import { DoubleBezel } from './DoubleBezel'
 import { KlipStashLaunchFilm } from '../remotion/KlipStashLaunchFilm'
 import {
   FILM_CHAPTERS,
@@ -38,8 +39,7 @@ const PLAYER_STYLE: CSSProperties = {
   display: 'block'
 }
 
-const VIEWPORT_BORDER_STYLE: CSSProperties = {
-  borderColor: 'var(--border-subtle)',
+const VIEWPORT_BG_STYLE: CSSProperties = {
   backgroundColor: 'var(--bg-canvas)'
 }
 
@@ -201,13 +201,13 @@ const PlayerControlBar = memo(function PlayerControlBar({
       </button>
 
       {/* Controls, 5 chapter jump pills, timecode, and HD format badge */}
-      <div className="flex flex-col gap-3 px-4 py-3.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={handleTogglePlay}
             aria-label={isPlaying ? 'Pause product film' : 'Play product film'}
-            className="btn-primary h-9 px-3.5 text-xs sm:text-sm"
+            className="btn-primary h-9 px-4 text-xs sm:text-sm"
           >
             {isPlaying ? (
               <Pause size={14} weight="light" aria-hidden="true" />
@@ -263,7 +263,7 @@ const PlayerControlBar = memo(function PlayerControlBar({
 
         <div className="hidden items-center xl:flex">
           <span
-            className="font-mono-meta rounded-md border px-2 py-1 text-[11px] font-medium whitespace-nowrap"
+            className="font-mono-meta rounded-full border px-3 py-1 text-[11px] font-medium whitespace-nowrap"
             style={SPEC_BADGE_STYLE}
           >
             1920x1080 60fps
@@ -310,10 +310,7 @@ export const RemotionPlayerFrame = memo(function RemotionPlayerFrame({
   const inputProps = useMemo(() => ({ theme }), [theme])
 
   return (
-    <div
-      className="surface-card overflow-hidden rounded-2xl border"
-      style={VIEWPORT_BORDER_STYLE}
-    >
+    <DoubleBezel coreClassName="overflow-hidden" coreStyle={VIEWPORT_BG_STYLE}>
       <div className="relative w-full overflow-hidden">
         <Player
           ref={playerRef}
@@ -335,7 +332,7 @@ export const RemotionPlayerFrame = memo(function RemotionPlayerFrame({
         playerRef={playerRef}
         initialPlaying={!prefersReducedMotion}
       />
-    </div>
+    </DoubleBezel>
   )
 })
 
