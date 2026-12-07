@@ -896,8 +896,8 @@ export function QuickCapturePlayground({
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
             <div className="flex flex-col lg:col-span-8">
               {captureOpen ? (
-                <div className="spotlight-glass flex flex-1 flex-col justify-between rounded-2xl p-4 sm:p-5">
-                  <div>
+                <div className="spotlight-glass flex flex-1 flex-col rounded-2xl p-4 sm:p-5">
+                  <div className="flex flex-1 flex-col">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <BrandMark size={20} />
@@ -961,7 +961,7 @@ export function QuickCapturePlayground({
                       ))}
                     </div>
 
-                    <div className="mt-3.5">
+                    <div className="mt-3.5 flex flex-1 flex-col">
                       <label
                         htmlFor="playground-capture-input"
                         className="mb-1.5 block text-xs font-medium"
@@ -980,7 +980,7 @@ export function QuickCapturePlayground({
                         }}
                         onKeyDown={handleTextareaKeyDown}
                         placeholder="Paste https://github.com/vercel/ai or type a quick note with #tags..."
-                        className="w-full resize-y rounded-xl border px-3.5 py-3 text-sm leading-relaxed placeholder:text-[var(--text-secondary)]"
+                        className="min-h-[120px] w-full flex-1 resize-y rounded-xl border px-3.5 py-3 text-sm leading-relaxed placeholder:text-[var(--text-secondary)] lg:min-h-[180px]"
                         style={{
                           backgroundColor: 'var(--bg-canvas)',
                           borderColor: captureError ? 'var(--danger)' : 'var(--border-strong)',
@@ -1147,7 +1147,7 @@ export function QuickCapturePlayground({
                       key={preset.id}
                       type="button"
                       onClick={() => handleApplyPreset(preset)}
-                      className="group flex w-full flex-col gap-0.5 rounded-xl border px-3 py-2 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+                      className="group flex w-full flex-col gap-0.5 rounded-xl border px-3 py-1.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
                       style={PRESET_ROW_STYLE}
                     >
                       <div className="flex items-center justify-between gap-2">
