@@ -2,6 +2,7 @@ import { Suspense, lazy, memo, type CSSProperties, type ReactElement } from 'rea
 import type { Theme } from '../types'
 
 const LazyRemotionPlayerFrame = lazy(() => import('./RemotionPlayerFrame'))
+const POSTER_SRC = `${import.meta.env.BASE_URL}media/klipstash-poster.png`
 
 const HEADING_STYLE: CSSProperties = { color: 'var(--text-primary)' }
 const SUBTEXT_STYLE: CSSProperties = { color: 'var(--text-secondary)' }
@@ -27,7 +28,7 @@ const PlayerPosterFallback = memo(function PlayerPosterFallback(): ReactElement 
     >
       <div className="relative aspect-video w-full overflow-hidden">
         <img
-          src="/media/klipstash-poster.png"
+          src={POSTER_SRC}
           alt="KlipStash Quick Capture window enriching a GitHub repository card"
           width={1920}
           height={1080}
