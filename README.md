@@ -4,7 +4,8 @@
 
 Marketing landing page, live in-browser Quick Capture Playground, and interactive 1080p60 Remotion product film for [KlipStash](https://github.com/ALIFKA-HUB/klipstash), the local-first Windows visual research vault.
 
-- Live Website: https://alifka-hub.github.io/klipstash-landing/
+- Live Website (Vercel): https://klipstash.vercel.app/
+- Mirror (GitHub Pages): https://alifka-hub.github.io/klipstash-landing/
 - Desktop App Repository: https://github.com/ALIFKA-HUB/klipstash
 - Latest Windows Portable Release: https://github.com/ALIFKA-HUB/klipstash/releases/latest
 - Complete UI & Remotion Visual Guide: [docs/UI.md](docs/UI.md)
