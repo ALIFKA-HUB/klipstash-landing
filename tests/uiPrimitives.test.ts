@@ -6,6 +6,7 @@ import { DoubleBezel } from '../src/components/DoubleBezel'
 import { Navbar } from '../src/components/Navbar'
 import { PillButton, PillExternalLink } from '../src/components/PillCta'
 import { RevealOnScroll } from '../src/components/RevealOnScroll'
+import { ScenarioShowcase } from '../src/components/ScenarioShowcase'
 import { SectionEyebrow } from '../src/components/SectionEyebrow'
 
 describe('High-end haptic UI primitives', () => {
@@ -113,5 +114,16 @@ describe('High-end haptic UI primitives', () => {
       createElement(Navbar, { theme: 'light', onToggleTheme: () => {} })
     )
     expect(lightHtml).toContain('aria-label="Switch to obsidian dark theme"')
+  })
+
+  it('renders ScenarioShowcase with 4 Double-Bezel cards and URL canonicalizer pipeline', () => {
+    const html = renderToStaticMarkup(createElement(ScenarioShowcase))
+    const shellCount = (html.match(/data-double-bezel="shell"/g) ?? []).length
+
+    expect(shellCount).toBe(4)
+    expect(html).toContain('Raw Clipboard')
+    expect(html).toContain('Canonical Key')
+    expect(html).toContain('Stripped:')
+    expect(html).not.toMatch(/[\u2013\u2014]/)
   })
 })
