@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests",
+    "check:copy": "node scripts/check-copy.mjs",
     "test": "vitest run",
     "remotion:studio": "remotion studio src/remotion/index.ts",
     "remotion:still": "remotion still src/remotion/index.ts KlipStashLaunchFilm public/media/klipstash-poster.png --frame=350",
