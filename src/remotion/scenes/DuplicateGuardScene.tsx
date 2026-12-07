@@ -1,5 +1,5 @@
 import { memo, type ReactElement } from 'react'
-import { AlertTriangle, ArrowUpRight, Link2, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Link, ShieldCheck, Warning } from '@phosphor-icons/react'
 import {
   Easing,
   Interactive,
@@ -130,7 +130,7 @@ const ThreadsFallbackPanel = memo(function ThreadsFallbackPanel({
             color: palette.textPrimary
           }}
         >
-          <ShieldCheck size={19} strokeWidth={1.75} color={palette.accentText} />
+          <ShieldCheck size={19} weight="light" color={palette.accentText} />
           <span>Login-wall resilient capture</span>
         </div>
         <span
@@ -305,7 +305,7 @@ const DuplicateGuardInteractiveBody = memo(function DuplicateGuardInteractiveBod
           )
         }}
       >
-        <Link2 size={15} strokeWidth={1.75} color={palette.accentText} />
+        <Link size={15} weight="light" color={palette.accentText} />
         <span>Normalized key:</span>
         <span
           style={{
@@ -371,7 +371,7 @@ const DuplicateGuardInteractiveBody = memo(function DuplicateGuardInteractiveBod
               color: palette.textPrimary
             }}
           >
-            <AlertTriangle size={19} strokeWidth={1.9} color={palette.accent} />
+            <Warning size={19} weight="light" color={palette.accent} />
             <span>Already saved 3d ago</span>
           </div>
 
@@ -432,7 +432,7 @@ const DuplicateGuardInteractiveBody = memo(function DuplicateGuardInteractiveBod
             }}
           >
             <span>Open Existing</span>
-            <ArrowUpRight size={16} strokeWidth={2} />
+            <ArrowUpRight size={16} weight="light" />
           </div>
 
           <div

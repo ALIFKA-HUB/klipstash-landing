@@ -1,5 +1,5 @@
 import { memo, type CSSProperties, type ReactElement } from 'react'
-import { Download, GitBranch } from 'lucide-react'
+import { DownloadSimple, GitBranch } from '@phosphor-icons/react'
 import { EXTERNAL_URLS } from '../types'
 import { getSafeExternalUrl } from '../utils/parsers'
 import { BrandMark } from './BrandMark'
@@ -45,7 +45,7 @@ export const DownloadFooter = memo(function DownloadFooter(): ReactElement {
               rel="noopener noreferrer"
               className="btn-primary h-11 px-5 text-sm"
             >
-              <Download size={16} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+              <DownloadSimple size={16} weight="light" className="shrink-0" aria-hidden="true" />
               <span>Download for Windows</span>
             </a>
             <a
@@ -54,7 +54,7 @@ export const DownloadFooter = memo(function DownloadFooter(): ReactElement {
               rel="noopener noreferrer"
               className="btn-secondary h-11 px-4 text-sm"
             >
-              <GitBranch size={16} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+              <GitBranch size={16} weight="light" className="shrink-0" aria-hidden="true" />
               <span>View on GitHub</span>
             </a>
           </div>

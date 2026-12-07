@@ -1,5 +1,5 @@
 import { memo, type CSSProperties, type ReactElement } from 'react'
-import { Download, Moon, Sun } from 'lucide-react'
+import { DownloadSimple, Moon, Sun } from '@phosphor-icons/react'
 import { EXTERNAL_URLS, Z_INDEX, type Theme } from '../types'
 import { getSafeExternalUrl } from '../utils/parsers'
 import { BrandMark } from './BrandMark'
@@ -57,9 +57,9 @@ export const Navbar = memo(function Navbar({ theme, onToggleTheme }: NavbarProps
             className="btn-secondary h-9 w-9 p-0"
           >
             {theme === 'dark' ? (
-              <Sun size={16} strokeWidth={1.75} aria-hidden="true" />
+              <Sun size={16} weight="light" aria-hidden="true" />
             ) : (
-              <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
+              <Moon size={16} weight="light" aria-hidden="true" />
             )}
           </button>
 
@@ -69,7 +69,7 @@ export const Navbar = memo(function Navbar({ theme, onToggleTheme }: NavbarProps
             rel="noopener noreferrer"
             className="btn-primary h-9 px-2.5 text-xs sm:px-3.5 sm:text-sm"
           >
-            <Download size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+            <DownloadSimple size={14} weight="light" className="shrink-0" aria-hidden="true" />
             <span>Download for Windows</span>
           </a>
         </div>

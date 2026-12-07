@@ -11,22 +11,22 @@ import {
   type ReactElement
 } from 'react'
 import {
-  AlertTriangle,
+  ArrowCounterClockwise,
   ArrowUpRight,
   Check,
   Copy,
-  ImagePlus,
-  Inbox,
-  Layers,
+  Image,
+  MagnifyingGlass,
   Paperclip,
-  Pin,
   Plus,
-  RotateCcw,
-  Search,
-  Sparkles,
-  Trash2,
+  PushPin,
+  Sparkle,
+  Stack,
+  Trash,
+  Tray,
+  Warning,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import {
   CAPTURE_PRESETS,
   DEMO_SCREENSHOT_ATTACHMENT,
@@ -213,7 +213,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
           ) : null}
           {note.pinned ? (
             <span className="inline-flex items-center gap-1 text-[11px] font-medium" style={ACCENT_TEXT}>
-              <Pin size={11} strokeWidth={1.75} />
+              <PushPin size={11} weight="light" />
               Pinned
             </span>
           ) : null}
@@ -250,7 +250,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
                     className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5"
                     style={TAG_STYLE}
                   >
-                    <Paperclip size={10} strokeWidth={1.75} />
+                    <Paperclip size={10} weight="light" />
                     {file.originalName}
                   </span>
                 ))}
@@ -322,12 +322,12 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
           >
             {note.status === 'done' ? (
               <>
-                <RotateCcw size={12} strokeWidth={1.75} />
+                <ArrowCounterClockwise size={12} weight="light" />
                 <span>Inbox</span>
               </>
             ) : (
               <>
-                <Check size={12} strokeWidth={1.75} />
+                <Check size={12} weight="light" />
                 <span>Done</span>
               </>
             )}
@@ -343,12 +343,12 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
           >
             {copied ? (
               <>
-                <Check size={12} strokeWidth={1.75} />
+                <Check size={12} weight="light" />
                 <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy size={12} strokeWidth={1.75} />
+                <Copy size={12} weight="light" />
                 <span>Copy</span>
               </>
             )}
@@ -364,7 +364,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
             className="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors"
             style={note.pinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
           >
-            <Pin size={12} strokeWidth={1.75} />
+            <PushPin size={12} weight="light" />
           </button>
           <button
             type="button"
@@ -374,7 +374,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
             className="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors"
             style={TAG_STYLE}
           >
-            <Trash2 size={12} strokeWidth={1.75} />
+            <Trash size={12} weight="light" />
           </button>
         </div>
       </div>
@@ -443,7 +443,7 @@ const NoteDetailPanel = memo(function NoteDetailPanel({
           className="inline-flex h-7 w-7 items-center justify-center rounded-md"
           style={TAG_STYLE}
         >
-          <X size={14} strokeWidth={1.75} />
+          <X size={14} weight="light" />
         </button>
       </div>
 
@@ -455,12 +455,12 @@ const NoteDetailPanel = memo(function NoteDetailPanel({
         >
           {note.status === 'done' ? (
             <>
-              <RotateCcw size={13} strokeWidth={1.75} />
+              <ArrowCounterClockwise size={13} weight="light" />
               <span>Move to Inbox</span>
             </>
           ) : (
             <>
-              <Check size={13} strokeWidth={1.75} />
+              <Check size={13} weight="light" />
               <span>Mark Done</span>
             </>
           )}
@@ -473,12 +473,12 @@ const NoteDetailPanel = memo(function NoteDetailPanel({
         >
           {copied ? (
             <>
-              <Check size={13} strokeWidth={1.75} style={ACCENT_TEXT} />
+              <Check size={13} weight="light" style={ACCENT_TEXT} />
               <span>Copied</span>
             </>
           ) : (
             <>
-              <Copy size={13} strokeWidth={1.75} />
+              <Copy size={13} weight="light" />
               <span>{note.links[0] ? 'Copy URL' : 'Copy Text'}</span>
             </>
           )}
@@ -491,7 +491,7 @@ const NoteDetailPanel = memo(function NoteDetailPanel({
           className="btn-secondary h-8 px-2.5 text-xs"
           style={note.pinned ? PIN_ACTIVE_STYLE : undefined}
         >
-          <Pin size={13} strokeWidth={1.75} />
+          <PushPin size={13} weight="light" />
           <span>{note.pinned ? 'Pinned' : 'Pin'}</span>
         </button>
 
@@ -502,7 +502,7 @@ const NoteDetailPanel = memo(function NoteDetailPanel({
           className="btn-secondary h-8 px-2.5 text-xs"
           style={DANGER_TEXT_STYLE}
         >
-          <Trash2 size={13} strokeWidth={1.75} />
+          <Trash size={13} weight="light" />
           <span>Delete</span>
         </button>
       </div>
@@ -545,7 +545,7 @@ const NoteDetailPanel = memo(function NoteDetailPanel({
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
                   <span className="flex min-w-0 items-center gap-2 font-medium" style={TEXT_PRIMARY}>
-                    <Paperclip size={13} strokeWidth={1.75} style={ACCENT_TEXT} />
+                    <Paperclip size={13} weight="light" style={ACCENT_TEXT} />
                     <span className="truncate">{att.originalName}</span>
                   </span>
                   <span className="font-mono-meta shrink-0 text-[11px]" style={TEXT_MUTED}>
@@ -862,7 +862,7 @@ export function QuickCapturePlayground({
                 className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors"
                 style={capturePinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
               >
-                <Pin size={12} strokeWidth={1.75} />
+                <PushPin size={12} weight="light" />
                 <span className="hidden sm:inline">{capturePinned ? 'Pinned' : 'Pin'}</span>
               </button>
               <button
@@ -873,14 +873,14 @@ export function QuickCapturePlayground({
                 className="inline-flex h-7 w-7 items-center justify-center rounded-md"
                 style={TAG_STYLE}
               >
-                <X size={13} strokeWidth={1.75} />
+                <X size={13} weight="light" />
               </button>
             </div>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Try capture presets">
             <span className="inline-flex items-center gap-1 text-xs font-medium" style={TEXT_SECONDARY}>
-              <Sparkles size={12} strokeWidth={1.75} style={ACCENT_TEXT} />
+              <Sparkle size={12} weight="light" style={ACCENT_TEXT} />
               Try preset:
             </span>
             {CAPTURE_PRESETS.map((preset) => (
@@ -941,9 +941,9 @@ export function QuickCapturePlayground({
               role="status"
             >
               <div className="flex min-w-0 items-center gap-2">
-                <AlertTriangle
+                <Warning
                   size={15}
-                  strokeWidth={1.75}
+                  weight="light"
                   className="shrink-0"
                   style={ACCENT_TEXT}
                 />
@@ -963,7 +963,7 @@ export function QuickCapturePlayground({
                 className="btn-secondary h-8 px-2.5 text-xs"
               >
                 <span>Open Existing</span>
-                <ArrowUpRight size={13} strokeWidth={1.75} />
+                <ArrowUpRight size={13} weight="light" />
               </button>
             </div>
           ) : null}
@@ -1007,7 +1007,7 @@ export function QuickCapturePlayground({
                     className="inline-flex h-5 w-5 items-center justify-center rounded"
                     style={TEXT_MUTED}
                   >
-                    <X size={12} strokeWidth={1.75} />
+                    <X size={12} weight="light" />
                   </button>
                 </div>
               ) : null}
@@ -1024,7 +1024,7 @@ export function QuickCapturePlayground({
                 onClick={handleToggleSampleAttachment}
                 className="btn-secondary h-8 px-2.5 text-xs"
               >
-                <ImagePlus size={14} strokeWidth={1.75} />
+                <Image size={14} weight="light" />
                 <span>{stagedAttachment ? 'Remove Screenshot' : 'Attach Screenshot'}</span>
               </button>
               <span className="kbd-cap hidden sm:inline-block">Ctrl+Enter to save</span>
@@ -1035,7 +1035,7 @@ export function QuickCapturePlayground({
               onClick={handleSave}
               className="btn-primary h-9 px-4 text-xs"
             >
-              <Plus size={14} strokeWidth={1.75} />
+              <Plus size={14} weight="light" />
               <span>{primaryDuplicate ? 'Save Anyway' : 'Save to Inbox'}</span>
             </button>
           </div>
@@ -1076,8 +1076,8 @@ export function QuickCapturePlayground({
                   className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors"
                   style={isActive ? ACTIVE_TAB_STYLE : INACTIVE_TAB_STYLE}
                 >
-                  {tab.id === 'inbox' ? <Inbox size={13} strokeWidth={1.75} /> : null}
-                  {tab.id === 'all' ? <Layers size={13} strokeWidth={1.75} /> : null}
+                  {tab.id === 'inbox' ? <Tray size={13} weight="light" /> : null}
+                  {tab.id === 'all' ? <Stack size={13} weight="light" /> : null}
                   <span>{tab.label}</span>
                   <span className="font-mono-meta text-[11px] opacity-85">{count}</span>
                 </button>
@@ -1090,9 +1090,9 @@ export function QuickCapturePlayground({
               <label htmlFor="playground-vault-search" className="sr-only">
                 Search saved vault notes
               </label>
-              <Search
+              <MagnifyingGlass
                 size={14}
-                strokeWidth={1.75}
+                weight="light"
                 className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2"
                 style={TEXT_MUTED}
               />
@@ -1117,7 +1117,7 @@ export function QuickCapturePlayground({
                   className="absolute top-1/2 right-2 -translate-y-1/2"
                   style={TEXT_MUTED}
                 >
-                  <X size={13} strokeWidth={1.75} />
+                  <X size={13} weight="light" />
                 </button>
               ) : null}
             </div>
@@ -1128,7 +1128,7 @@ export function QuickCapturePlayground({
                 onClick={focusCapture}
                 className="btn-secondary h-8 px-2.5 text-xs"
               >
-                <Plus size={13} strokeWidth={1.75} />
+                <Plus size={13} weight="light" />
                 <span>Capture</span>
               </button>
             ) : null}
@@ -1139,7 +1139,7 @@ export function QuickCapturePlayground({
                 onClick={handleResetDemo}
                 className="btn-secondary h-8 px-2.5 text-xs"
               >
-                <RotateCcw size={12} strokeWidth={1.75} />
+                <ArrowCounterClockwise size={12} weight="light" />
                 <span>Reset</span>
               </button>
             ) : null}
@@ -1156,7 +1156,7 @@ export function QuickCapturePlayground({
               style={ACTIVE_TAB_STYLE}
             >
               <span>#{activeTag}</span>
-              <X size={11} strokeWidth={1.75} />
+              <X size={11} weight="light" />
             </button>
           </div>
         ) : null}
@@ -1188,7 +1188,7 @@ export function QuickCapturePlayground({
                   borderColor: 'var(--border-subtle)'
                 }}
               >
-                <Inbox size={22} strokeWidth={1.75} style={TEXT_MUTED} />
+                <Tray size={22} weight="light" style={TEXT_MUTED} />
                 <p className="mt-3 text-sm font-semibold" style={TEXT_PRIMARY}>
                   {query || activeTag ? 'No matching notes found' : 'This view is empty'}
                 </p>

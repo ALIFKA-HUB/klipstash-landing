@@ -1,5 +1,5 @@
 import { memo, type CSSProperties, type ReactElement } from 'react'
-import { Database, FolderArchive, HardDrive, Monitor, ShieldCheck } from 'lucide-react'
+import { Database, FileZip, HardDrives, Monitor, ShieldCheck } from '@phosphor-icons/react'
 
 const SECTION_BORDER_STYLE: CSSProperties = { borderColor: 'var(--border-subtle)' }
 const TEXT_PRIMARY_STYLE: CSSProperties = { color: 'var(--text-primary)' }
@@ -38,7 +38,7 @@ const GUARANTEES = [
     id: 'backup',
     title: 'Portable Zip Export and Import',
     body: 'Export your entire vault in one click. Restores validate Zip-Slip paths and SQLite headers before touching live data.',
-    icon: FolderArchive
+    icon: FileZip
   },
   {
     id: 'windows',
@@ -73,9 +73,9 @@ export const PrivacyBackupSection = memo(function PrivacyBackupSection(): ReactE
 
           <div className="surface-subtle mt-6 rounded-2xl p-5">
             <div className="flex items-center gap-2 text-xs font-semibold" style={TEXT_PRIMARY_STYLE}>
-              <HardDrive
+              <HardDrives
                 size={15}
-                strokeWidth={1.75}
+                weight="light"
                 style={ACCENT_TEXT_STYLE}
                 aria-hidden="true"
               />
@@ -106,7 +106,7 @@ export const PrivacyBackupSection = memo(function PrivacyBackupSection(): ReactE
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
                   style={ICON_BADGE_STYLE}
                 >
-                  <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <Icon size={18} weight="light" aria-hidden="true" />
                 </div>
                 <h3
                   className="mt-4 text-base font-semibold tracking-tight"

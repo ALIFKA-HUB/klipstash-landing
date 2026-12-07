@@ -1,5 +1,5 @@
 import { memo, type ReactElement } from 'react'
-import { Check, CornerDownLeft, GitBranch, Hash } from 'lucide-react'
+import { Check, GitBranch, Hash, KeyReturn } from '@phosphor-icons/react'
 import {
   Easing,
   Interactive,
@@ -211,7 +211,7 @@ const LiveCaptureTypingArea = memo(function LiveCaptureTypingArea({
               })
             }}
           >
-            <GitBranch size={15} strokeWidth={1.75} color={palette.accentText} />
+            <GitBranch size={15} weight="light" color={palette.accentText} />
             <span>GitHub</span>
           </div>
 
@@ -241,7 +241,7 @@ const LiveCaptureTypingArea = memo(function LiveCaptureTypingArea({
               })
             }}
           >
-            <Hash size={14} strokeWidth={1.75} />
+            <Hash size={14} weight="light" />
             <span>ai-sdk</span>
           </div>
 
@@ -307,7 +307,7 @@ const LiveCaptureTypingArea = memo(function LiveCaptureTypingArea({
             }}
           >
             <span>Save Note</span>
-            <CornerDownLeft size={14} strokeWidth={2} />
+            <KeyReturn size={14} weight="light" />
           </span>
           <span
             style={{
@@ -323,7 +323,7 @@ const LiveCaptureTypingArea = memo(function LiveCaptureTypingArea({
               })
             }}
           >
-            <Check size={16} strokeWidth={2.2} />
+            <Check size={16} weight="light" />
             <span>Saved to Inbox</span>
           </span>
         </div>

@@ -11,7 +11,7 @@ import {
   type RefObject
 } from 'react'
 import { Player, type CallbackListener, type PlayerRef } from '@remotion/player'
-import { Pause, Play, RotateCcw } from 'lucide-react'
+import { ArrowCounterClockwise, Pause, Play } from '@phosphor-icons/react'
 import type { Theme } from '../types'
 import { KlipStashLaunchFilm } from '../remotion/KlipStashLaunchFilm'
 import {
@@ -210,9 +210,9 @@ const PlayerControlBar = memo(function PlayerControlBar({
             className="btn-primary h-9 px-3.5 text-xs sm:text-sm"
           >
             {isPlaying ? (
-              <Pause size={14} strokeWidth={2} aria-hidden="true" />
+              <Pause size={14} weight="light" aria-hidden="true" />
             ) : (
-              <Play size={14} strokeWidth={2} aria-hidden="true" />
+              <Play size={14} weight="light" aria-hidden="true" />
             )}
             <span>{isPlaying ? 'Pause' : 'Play'}</span>
           </button>
@@ -224,7 +224,7 @@ const PlayerControlBar = memo(function PlayerControlBar({
             title="Replay from start"
             className="btn-secondary h-9 w-9 p-0"
           >
-            <RotateCcw size={14} strokeWidth={1.85} aria-hidden="true" />
+            <ArrowCounterClockwise size={14} weight="light" aria-hidden="true" />
           </button>
 
           <div

@@ -7,7 +7,7 @@ import {
   type ReactElement,
   type ReactNode
 } from 'react'
-import { ExternalLink, GitBranch, Play, Star } from 'lucide-react'
+import { ArrowSquareOut, GitBranch, Play, Star } from '@phosphor-icons/react'
 import type { NoteLink } from '../types'
 import { getSafeExternalUrl, getSafeImageSrc } from '../utils/parsers'
 
@@ -85,7 +85,7 @@ export const SmartLinkCard = memo(function SmartLinkCard({
           >
             <GitBranch
               size={13}
-              strokeWidth={1.75}
+              weight="light"
               className="shrink-0"
               style={ACCENT_TEXT_STYLE}
             />
@@ -96,7 +96,7 @@ export const SmartLinkCard = memo(function SmartLinkCard({
               className="font-mono-meta inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px]"
               style={STAR_PILL_STYLE}
             >
-              <Star size={10} strokeWidth={1.75} />
+              <Star size={10} weight="light" />
               {formatStars(githubMeta.stars)}
             </span>
           ) : null}
@@ -111,7 +111,7 @@ export const SmartLinkCard = memo(function SmartLinkCard({
           style={TEXT_MUTED_STYLE}
         >
           <span className="font-mono-meta">{githubMeta.language ?? 'github.com'}</span>
-          <ExternalLink size={12} strokeWidth={1.75} />
+          <ArrowSquareOut size={12} weight="light" />
         </div>
       </>
     )
@@ -150,7 +150,7 @@ export const SmartLinkCard = memo(function SmartLinkCard({
           style={TEXT_MUTED_STYLE}
         >
           <span className="font-mono-meta truncate">{link.domain}</span>
-          <ExternalLink size={12} strokeWidth={1.75} className="shrink-0" />
+          <ArrowSquareOut size={12} weight="light" className="shrink-0" />
         </div>
       </>
     )
@@ -175,7 +175,7 @@ export const SmartLinkCard = memo(function SmartLinkCard({
             className="absolute inset-0 flex items-center justify-center bg-black/30 text-white"
             aria-hidden="true"
           >
-            <Play size={14} strokeWidth={1.75} />
+            <Play size={14} weight="light" />
           </span>
         </div>
         <div className="min-w-0 flex-1">
@@ -216,9 +216,9 @@ export const SmartLinkCard = memo(function SmartLinkCard({
           className="h-12 w-16 shrink-0 rounded-lg object-cover"
         />
       ) : (
-        <ExternalLink
+        <ArrowSquareOut
           size={13}
-          strokeWidth={1.75}
+          weight="light"
           className="mt-0.5 shrink-0"
           style={TEXT_MUTED_STYLE}
         />
