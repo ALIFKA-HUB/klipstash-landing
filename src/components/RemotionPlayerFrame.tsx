@@ -201,8 +201,8 @@ const PlayerControlBar = memo(function PlayerControlBar({
       </button>
 
       {/* Controls, 5 chapter jump pills, timecode, and HD format badge */}
-      <div className="flex flex-col gap-3 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-col gap-4 px-5 py-4 sm:px-7 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleTogglePlay}
@@ -241,7 +241,7 @@ const PlayerControlBar = memo(function PlayerControlBar({
         <div
           role="group"
           aria-label="Film chapters"
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex flex-wrap items-center gap-2"
         >
           {FILM_CHAPTERS.map((chapter, index) => {
             const isActive = chapter.id === activeChapter.id

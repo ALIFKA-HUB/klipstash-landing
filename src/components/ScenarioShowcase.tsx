@@ -20,6 +20,7 @@ const TEXT_PRIMARY_STYLE: CSSProperties = { color: 'var(--text-primary)' }
 const TEXT_SECONDARY_STYLE: CSSProperties = { color: 'var(--text-secondary)' }
 const TEXT_MUTED_STYLE: CSSProperties = { color: 'var(--text-muted)' }
 const ACCENT_TEXT_STYLE: CSSProperties = { color: 'var(--accent-text)' }
+const BORDER_SUBTLE_STYLE: CSSProperties = { borderColor: 'var(--border-subtle)' }
 
 const RECESSED_TRAY_STYLE: CSSProperties = {
   backgroundColor: 'var(--bg-canvas)',
@@ -58,55 +59,49 @@ const PREVIEW_IMAGE_BORDER_STYLE: CSSProperties = {
 
 const SAFE_LAYOUT_PREVIEW_SRC = getSafeImageSrc(DEMO_LAYOUT_WIREFRAME_URI)
 
-/** Asymmetric 7/5 + 5/7 Double-Bezel bento showcase highlighting four core KlipStash scenarios. */
+/** Spacious asymmetric 7/5 + 5/7 Double-Bezel bento showcase for four core KlipStash scenarios. */
 export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
   return (
     <section
       id="scenarios"
       aria-labelledby="scenarios-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-24 sm:px-6 md:py-32 lg:px-8"
+      className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-28 sm:px-6 sm:py-36 md:py-44 lg:px-8"
     >
       <RevealOnScroll>
-        <div className="max-w-[64ch]">
+        <div className="max-w-[58ch]">
           <SectionEyebrow index="03" label="Field research scenarios" />
           <h2
             id="scenarios-heading"
-            className="mt-4 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[42px] lg:leading-[1.1]"
+            className="mt-5 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[44px] lg:leading-[1.08]"
             style={TEXT_PRIMARY_STYLE}
           >
             Built for messy research links
           </h2>
-          <p className="mt-3 text-base leading-relaxed" style={TEXT_SECONDARY_STYLE}>
+          <p className="mt-4 text-base leading-relaxed sm:text-[17px]" style={TEXT_SECONDARY_STYLE}>
             Every capture resolves locally first, handles social login walls cleanly, and keeps your
             visual vault scannable.
           </p>
         </div>
       </RevealOnScroll>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 lg:grid-cols-12">
+      <div className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 md:mt-20 lg:grid-cols-12 lg:gap-10">
         <RevealOnScroll className="h-full lg:col-span-7">
           <DoubleBezel
             as="article"
             className="h-full"
-            coreClassName="flex flex-col justify-between gap-6 p-6 sm:p-7"
+            coreClassName="flex flex-col justify-between gap-8 p-7 sm:p-9 lg:p-10"
           >
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <SourceBadge source="GitHub" />
-                <span className="kbd-cap">api.github.com</span>
-              </div>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight" style={TEXT_PRIMARY_STYLE}>
+              <SourceBadge source="GitHub" />
+              <h3 className="mt-5 text-xl font-semibold tracking-tight sm:text-[22px]" style={TEXT_PRIMARY_STYLE}>
                 GitHub Repository Smart Cards
               </h3>
-              <p className="mt-2 max-w-[54ch] text-sm leading-relaxed" style={TEXT_SECONDARY_STYLE}>
+              <p className="mt-3 max-w-[52ch] text-sm leading-relaxed sm:text-[15px]" style={TEXT_SECONDARY_STYLE}>
                 Paste any repository URL for an instant local card. Background enrichment pulls
-                description, star count, and primary language, falling back to Open Graph HTML on
-                rate limits.
+                stars, description, and language with automatic Open Graph fallback.
               </p>
             </div>
-            <div className="rounded-2xl border p-3" style={RECESSED_TRAY_STYLE}>
-              <SmartLinkCard link={SCENARIO_SHOWCASE_LINKS.github} interactive={false} />
-            </div>
+            <SmartLinkCard link={SCENARIO_SHOWCASE_LINKS.github} interactive={false} />
           </DoubleBezel>
         </RevealOnScroll>
 
@@ -114,24 +109,24 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
           <DoubleBezel
             as="article"
             className="h-full"
-            coreClassName="flex flex-col justify-between gap-6 p-6 sm:p-7"
+            coreClassName="flex flex-col justify-between gap-8 p-7 sm:p-9 lg:p-10"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <SourceBadge source="Threads" />
                 <SourceBadge source="X" />
               </div>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight" style={TEXT_PRIMARY_STYLE}>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight sm:text-[22px]" style={TEXT_PRIMARY_STYLE}>
                 Threads and X Login-Wall Fallback
               </h3>
-              <p className="mt-2 text-sm leading-relaxed" style={TEXT_SECONDARY_STYLE}>
-                Extracts the author @handle and platform offline. When a social site blocks
-                scraping, your pasted quote pairs cleanly with a working social link card.
+              <p className="mt-3 text-sm leading-relaxed sm:text-[15px]" style={TEXT_SECONDARY_STYLE}>
+                Extracts the author @handle offline so pasted quotes pair cleanly with a resilient
+                social link card even when crawlers are blocked.
               </p>
             </div>
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <blockquote
-                className="rounded-xl border-l-2 px-3.5 py-2.5 text-xs leading-relaxed"
+                className="rounded-xl border-l-2 px-4 py-3 text-xs leading-relaxed"
                 style={QUOTE_STYLE}
               >
                 &ldquo;Dark UI fails when cards jump straight from pure black to pure white. Step
@@ -146,46 +141,43 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
           <DoubleBezel
             as="article"
             className="h-full"
-            coreClassName="flex flex-col justify-between gap-5 p-6 sm:p-7"
+            coreClassName="flex flex-col justify-between gap-8 p-7 sm:p-9 lg:p-10"
             coreStyle={DUPLICATE_CORE_STYLE}
           >
             <div>
               <span className="kbd-cap">Canonical URL Check</span>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight" style={TEXT_PRIMARY_STYLE}>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight sm:text-[22px]" style={TEXT_PRIMARY_STYLE}>
                 Live Duplicate Link Guard
               </h3>
-              <p className="mt-2 text-sm leading-relaxed" style={TEXT_SECONDARY_STYLE}>
-                Strips tracking queries, trailing slashes, and www prefixes while you type. Jump
-                straight to the original note in the detail drawer or save a fresh entry anyway.
+              <p className="mt-3 text-sm leading-relaxed sm:text-[15px]" style={TEXT_SECONDARY_STYLE}>
+                Strips tracking queries, trailing slashes, and www prefixes while you type so you
+                can jump straight to the original note.
               </p>
             </div>
 
-            {/* Canonical URL Normalization Pipeline visual */}
-            <div className="space-y-2.5">
-              <div className="rounded-2xl border p-3.5" style={RECESSED_TRAY_STYLE}>
-                <div className="flex items-center justify-between gap-2">
+            {/* Clean Canonical URL Normalization Pipeline */}
+            <div className="space-y-3.5">
+              <div className="space-y-3 rounded-2xl border p-5" style={RECESSED_TRAY_STYLE}>
+                <div>
                   <span
-                    className="font-mono-meta text-[10px] font-semibold tracking-[0.14em] uppercase"
+                    className="font-mono-meta block text-[10px] font-semibold tracking-[0.14em] uppercase"
                     style={TEXT_MUTED_STYLE}
                   >
                     Raw Clipboard
                   </span>
-                  <span className="font-mono-meta text-[10px]" style={TEXT_MUTED_STYLE}>
-                    Tracking noise
-                  </span>
+                  <p className="font-mono-meta mt-1.5 break-all text-xs leading-relaxed">
+                    <span style={TEXT_MUTED_STYLE}>https://</span>
+                    <span className="line-through opacity-55" style={TEXT_MUTED_STYLE}>
+                      www.
+                    </span>
+                    <span style={TEXT_PRIMARY_STYLE}>github.com/vercel/ai</span>
+                    <span className="line-through opacity-55" style={TEXT_MUTED_STYLE}>
+                      /?utm_source=threads&amp;ref=feed
+                    </span>
+                  </p>
                 </div>
-                <p className="font-mono-meta mt-1.5 break-all text-[11.5px] leading-relaxed">
-                  <span style={TEXT_MUTED_STYLE}>https://</span>
-                  <span className="line-through opacity-55" style={TEXT_MUTED_STYLE}>
-                    www.
-                  </span>
-                  <span style={TEXT_PRIMARY_STYLE}>github.com/vercel/ai</span>
-                  <span className="line-through opacity-55" style={TEXT_MUTED_STYLE}>
-                    /?utm_source=threads&amp;ref=feed
-                  </span>
-                </p>
 
-                <div className="my-2.5 flex items-center gap-2">
+                <div className="flex items-center gap-2 border-y py-2.5" style={BORDER_SUBTLE_STYLE}>
                   <span
                     className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                     style={CANONICAL_BADGE_STYLE}
@@ -193,44 +185,38 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                   >
                     <ArrowDown size={11} weight="light" />
                   </span>
-                  <span className="font-mono-meta text-[10.5px]" style={ACCENT_TEXT_STYLE}>
+                  <span className="font-mono-meta text-[11px]" style={ACCENT_TEXT_STYLE}>
                     Stripped: www · trailing / · 2 tracking params
                   </span>
                 </div>
 
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)'
-                  }}
-                >
-                  <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
                     <span
-                      className="font-mono-meta block text-[9.5px] tracking-[0.14em] uppercase"
+                      className="font-mono-meta block text-[10px] tracking-[0.14em] uppercase"
                       style={TEXT_MUTED_STYLE}
                     >
                       Canonical Key
                     </span>
-                    <span className="font-mono-meta text-xs font-semibold" style={TEXT_PRIMARY_STYLE}>
+                    <span className="font-mono-meta mt-0.5 block text-xs font-semibold" style={TEXT_PRIMARY_STYLE}>
                       github.com/vercel/ai
                     </span>
                   </div>
                   <span
-                    className="font-mono-meta rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    className="font-mono-meta rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
                     style={CANONICAL_BADGE_STYLE}
                   >
-                    Matched in vault.db
+                    Matched
                   </span>
                 </div>
               </div>
 
-              <div className="rounded-xl border p-3.5" style={DUPLICATE_BANNER_STYLE}>
-                <div className="flex items-start gap-2.5">
+              <div className="rounded-xl border px-4 py-3.5" style={DUPLICATE_BANNER_STYLE}>
+                <div className="flex items-center gap-3">
                   <Warning
                     size={16}
                     weight="light"
-                    className="mt-0.5 shrink-0"
+                    className="shrink-0"
                     style={ACCENT_TEXT_STYLE}
                     aria-hidden="true"
                   />
@@ -238,15 +224,9 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                     <p className="text-xs font-semibold" style={TEXT_PRIMARY_STYLE}>
                       Already saved 2 days ago
                     </p>
-                    <p
-                      className="font-mono-meta mt-0.5 truncate text-[11px]"
-                      style={TEXT_SECONDARY_STYLE}
-                    >
-                      github.com/vercel/ai
-                    </p>
                   </div>
                   <span
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
                     style={OPEN_EXISTING_CHIP_STYLE}
                   >
                     Open Existing
@@ -262,24 +242,20 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
           <DoubleBezel
             as="article"
             className="h-full"
-            coreClassName="flex flex-col justify-between gap-6 p-6 sm:p-7"
+            coreClassName="flex flex-col justify-between gap-8 p-7 sm:p-9 lg:p-10"
           >
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="kbd-cap">Inbox Triage</span>
-                <span className="kbd-cap">480px Drawer</span>
-              </div>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight" style={TEXT_PRIMARY_STYLE}>
+              <span className="kbd-cap">480px Detail Drawer</span>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight sm:text-[22px]" style={TEXT_PRIMARY_STYLE}>
                 Inbox Triage, Smart Clamp, and Side Drawer
               </h3>
-              <p className="mt-2 max-w-[58ch] text-sm leading-relaxed" style={TEXT_SECONDARY_STYLE}>
-                Long clips clamp to one hero image, compact body lines, and file chips so the
-                masonry grid stays calm. Click any card to inspect everything in the 480px
-                slide-over drawer while marking items Done or copying URLs in one click.
+              <p className="mt-3 max-w-[54ch] text-sm leading-relaxed sm:text-[15px]" style={TEXT_SECONDARY_STYLE}>
+                Long clips clamp cleanly so the masonry grid stays calm. Inspect full notes in the
+                480px drawer while marking items Done or copying URLs in one click.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
+            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
               {SAFE_LAYOUT_PREVIEW_SRC ? (
                 <img
                   src={SAFE_LAYOUT_PREVIEW_SRC}
@@ -292,9 +268,9 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                 />
               ) : null}
 
-              <div className="flex flex-col gap-2.5 sm:col-span-5">
+              <div className="flex flex-col gap-3 sm:col-span-5">
                 <div
-                  className="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border px-4 py-3 text-xs"
                   style={RECESSED_TRAY_STYLE}
                 >
                   <span className="flex items-center gap-2 font-medium" style={TEXT_PRIMARY_STYLE}>
@@ -316,7 +292,7 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                   </span>
                 </div>
                 <div
-                  className="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border px-4 py-3 text-xs"
                   style={RECESSED_TRAY_STYLE}
                 >
                   <span className="flex items-center gap-2 font-medium" style={TEXT_PRIMARY_STYLE}>
@@ -333,7 +309,7 @@ export const ScenarioShowcase = memo(function ScenarioShowcase(): ReactElement {
                   </span>
                 </div>
                 <div
-                  className="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border px-4 py-3 text-xs"
                   style={RECESSED_TRAY_STYLE}
                 >
                   <span className="flex items-center gap-2 font-medium" style={TEXT_PRIMARY_STYLE}>

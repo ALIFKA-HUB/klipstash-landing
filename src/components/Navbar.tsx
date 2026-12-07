@@ -26,10 +26,6 @@ const NAV_LINKS = [
 const HEADER_STYLE: CSSProperties = { zIndex: Z_INDEX.stickyNav }
 const MOBILE_MENU_STYLE: CSSProperties = { zIndex: Z_INDEX.mobileMenu }
 const BRAND_LINK_STYLE: CSSProperties = { color: 'var(--text-primary)' }
-const VERSION_PILL_STYLE: CSSProperties = {
-  backgroundColor: 'var(--accent-soft)',
-  color: 'var(--accent-text)'
-}
 const TEXT_MUTED_STYLE: CSSProperties = { color: 'var(--text-muted)' }
 const TEXT_PRIMARY_STYLE: CSSProperties = { color: 'var(--text-primary)' }
 const ACCENT_TEXT_STYLE: CSSProperties = { color: 'var(--accent-text)' }
@@ -73,30 +69,24 @@ export const Navbar = memo(function Navbar({ theme, onToggleTheme }: NavbarProps
 
   return (
     <>
-      <header className="sticky top-4 w-full px-4 sm:px-6" style={HEADER_STYLE}>
-        <div className="nav-island-glass mx-auto flex h-[54px] max-w-5xl items-center justify-between gap-2 rounded-full py-1.5 pr-2 pl-4 sm:h-[58px] sm:gap-4 sm:pr-2.5 sm:pl-5">
+      <header className="sticky top-5 w-full px-4 sm:top-6 sm:px-6" style={HEADER_STYLE}>
+        <div className="nav-island-glass mx-auto flex h-[54px] max-w-5xl items-center justify-between gap-3 rounded-full py-1.5 pr-2 pl-4 sm:h-[58px] sm:gap-5 sm:pr-2.5 sm:pl-5">
           <a
             href="#top"
             onClick={closeMenu}
-            className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight sm:gap-2.5"
+            className="inline-flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight"
             style={BRAND_LINK_STYLE}
           >
             <BrandMark size={26} />
             <span>KlipStash</span>
-            <span
-              className="font-mono-meta hidden rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-[0.08em] lg:inline-flex"
-              style={VERSION_PILL_STYLE}
-            >
-              v1.1
-            </span>
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-3 md:flex lg:gap-5">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap text-[var(--text-secondary)] transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                className="rounded-full px-4 py-1.5 text-[13.5px] font-medium whitespace-nowrap text-[var(--text-secondary)] transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               >
                 {item.label}
               </a>
