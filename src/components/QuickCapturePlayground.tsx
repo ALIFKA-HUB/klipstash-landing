@@ -46,6 +46,7 @@ import {
   getSafeImageSrc
 } from '../utils/parsers'
 import { BrandMark } from './BrandMark'
+import { DoubleBezel } from './DoubleBezel'
 import { SmartLinkCard } from './SmartLinkCard'
 import { SourceBadge } from './SourceBadge'
 
@@ -99,6 +100,25 @@ const DUPLICATE_BANNER_STYLE: CSSProperties = {
   borderColor: 'var(--accent)'
 }
 const DANGER_TEXT_STYLE: CSSProperties = { color: 'var(--danger)' }
+const CHROME_BAR_STYLE: CSSProperties = {
+  backgroundColor: 'var(--bg-canvas)',
+  borderColor: 'var(--border-subtle)'
+}
+const COMMAND_DECK_STYLE: CSSProperties = {
+  borderColor: 'var(--border-subtle)',
+  backgroundImage:
+    'radial-gradient(ellipse 72% 95% at 50% 0%, var(--accent-soft) 0%, transparent 76%)'
+}
+const PRESET_RAIL_STYLE: CSSProperties = {
+  backgroundColor: 'var(--bg-canvas)',
+  borderColor: 'var(--border-subtle)'
+}
+const PRESET_ROW_STYLE: CSSProperties = {
+  backgroundColor: 'var(--bg-surface)',
+  borderColor: 'var(--border-subtle)'
+}
+const WINDOW_DOT_STYLE: CSSProperties = { backgroundColor: 'var(--border-strong)' }
+const LIVE_DOT_STYLE: CSSProperties = { backgroundColor: 'var(--accent)' }
 
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
@@ -838,436 +858,558 @@ export function QuickCapturePlayground({
   const primaryDuplicate = duplicateMatches[0] ?? null
 
   return (
-    <div className={`space-y-4 ${className}`.trim()}>
-      {/* Spotlight Quick Capture Popup (Hybrid Frosted Glass) */}
-      {captureOpen ? (
-        <div className="spotlight-glass mx-auto w-full max-w-3xl rounded-2xl p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <BrandMark size={20} />
-              <span className="text-sm font-semibold tracking-tight" style={TEXT_PRIMARY}>
-                Spotlight Quick Capture
-              </span>
-              <span className="kbd-cap">Interactive Demo</span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <span className="kbd-cap hidden sm:inline-block">Ctrl+Shift+Space</span>
-              <button
-                type="button"
-                onClick={() => setCapturePinned((prev) => !prev)}
-                aria-pressed={capturePinned}
-                aria-label={capturePinned ? 'Unpin quick capture window' : 'Pin quick capture window'}
-                title={capturePinned ? 'Pinned on top' : 'Pin window'}
-                className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors"
-                style={capturePinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
-              >
-                <PushPin size={12} weight="light" />
-                <span className="hidden sm:inline">{capturePinned ? 'Pinned' : 'Pin'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCaptureOpen(false)}
-                aria-label="Hide Spotlight Quick Capture"
-                title="Hide popup"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md"
-                style={TAG_STYLE}
-              >
-                <X size={13} weight="light" />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Try capture presets">
-            <span className="inline-flex items-center gap-1 text-xs font-medium" style={TEXT_SECONDARY}>
-              <Sparkle size={12} weight="light" style={ACCENT_TEXT} />
-              Try preset:
+    <>
+      <DoubleBezel className={className} coreClassName="overflow-hidden">
+        {/* Top Machined Desktop Workspace Chrome Strip */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6"
+          style={CHROME_BAR_STYLE}
+        >
+          <div className="flex items-center gap-2.5">
+            <span className="hidden items-center gap-1.5 sm:inline-flex" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full" style={WINDOW_DOT_STYLE} />
+              <span className="h-2.5 w-2.5 rounded-full" style={WINDOW_DOT_STYLE} />
+              <span className="h-2.5 w-2.5 rounded-full" style={WINDOW_DOT_STYLE} />
             </span>
-            {CAPTURE_PRESETS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => handleApplyPreset(preset)}
-                title={preset.hint}
-                className="rounded-md border px-2.5 py-1 text-xs font-medium transition-colors hover:opacity-95"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--text-primary)'
-                }}
-              >
-                {preset.label}
-              </button>
-            ))}
+            <BrandMark size={19} />
+            <span className="text-xs font-semibold tracking-tight sm:text-[13px]" style={TEXT_PRIMARY}>
+              KlipStash Workspace
+            </span>
+            <span className="kbd-cap">Interactive Sandbox</span>
           </div>
 
-          <div className="mt-3">
-            <label
-              htmlFor="playground-capture-input"
-              className="mb-1.5 block text-xs font-medium"
-              style={TEXT_SECONDARY}
+          <div className="flex items-center gap-2">
+            <span className="kbd-cap hidden md:inline-block">Ctrl+Shift+Space</span>
+            <span className="kbd-cap hidden sm:inline-block">/ to focus</span>
+            <span
+              className="font-mono-meta inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px]"
+              style={PRESET_ROW_STYLE}
             >
-              Paste any GitHub, Threads, X, or YouTube URL, quote, or #tags
-            </label>
-            <textarea
-              ref={textareaRef}
-              id="playground-capture-input"
-              rows={3}
-              value={draft}
-              onChange={(e) => {
-                setDraft(e.target.value)
-                if (captureError) setCaptureError(null)
-              }}
-              onKeyDown={handleTextareaKeyDown}
-              placeholder="Paste https://github.com/vercel/ai or type a quick note with #tags..."
-              className="w-full resize-y rounded-lg border px-3 py-2.5 text-sm leading-relaxed placeholder:text-[var(--text-secondary)]"
-              style={{
-                backgroundColor: 'var(--bg-canvas)',
-                borderColor: captureError ? 'var(--danger)' : 'var(--border-strong)',
-                color: 'var(--text-primary)'
-              }}
-            />
-            {captureError ? (
-              <p className="mt-1.5 text-xs font-medium" style={DANGER_TEXT_STYLE} role="alert">
-                {captureError}
-              </p>
-            ) : null}
+              <span className="h-1.5 w-1.5 rounded-full" style={LIVE_DOT_STYLE} aria-hidden="true" />
+              <span style={TEXT_SECONDARY}>vault.db</span>
+            </span>
           </div>
+        </div>
 
-          {primaryDuplicate ? (
-            <div
-              className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5"
-              style={DUPLICATE_BANNER_STYLE}
-              role="status"
-            >
-              <div className="flex min-w-0 items-center gap-2">
-                <Warning
-                  size={15}
-                  weight="light"
-                  className="shrink-0"
-                  style={ACCENT_TEXT}
-                />
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold" style={TEXT_PRIMARY}>
-                    Already saved {primaryDuplicate.relativeAge}
-                  </p>
-                  <p className="font-mono-meta truncate text-[11px]" style={TEXT_SECONDARY}>
-                    {primaryDuplicate.normalizedUrl}
-                  </p>
-                </div>
-              </div>
+        {/* Upper Command Deck: Spotlight Quick Capture + Instant Presets Rail */}
+        <div className="border-b p-4 sm:p-6 lg:p-7" style={COMMAND_DECK_STYLE}>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+            <div className="flex flex-col lg:col-span-8">
+              {captureOpen ? (
+                <div className="spotlight-glass flex flex-1 flex-col justify-between rounded-2xl p-4 sm:p-5">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <BrandMark size={20} />
+                        <span className="text-sm font-semibold tracking-tight" style={TEXT_PRIMARY}>
+                          Spotlight Quick Capture
+                        </span>
+                        <span className="kbd-cap">Live Parser</span>
+                      </div>
 
-              <button
-                type="button"
-                onClick={() => handleOpenExisting(primaryDuplicate.noteId)}
-                className="btn-secondary h-8 px-2.5 text-xs"
-              >
-                <span>Open Existing</span>
-                <ArrowUpRight size={13} weight="light" />
-              </button>
-            </div>
-          ) : null}
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setCapturePinned((prev) => !prev)}
+                          aria-pressed={capturePinned}
+                          aria-label={capturePinned ? 'Unpin quick capture window' : 'Pin quick capture window'}
+                          title={capturePinned ? 'Pinned on top' : 'Pin window'}
+                          className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors"
+                          style={capturePinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
+                        >
+                          <PushPin size={12} weight="light" />
+                          <span className="hidden sm:inline">{capturePinned ? 'Pinned' : 'Pin'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCaptureOpen(false)}
+                          aria-label="Hide Spotlight Quick Capture"
+                          title="Hide popup"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full"
+                          style={TAG_STYLE}
+                        >
+                          <X size={13} weight="light" />
+                        </button>
+                      </div>
+                    </div>
 
-          {detectedUrls.length > 0 || detectedTags.length > 0 || stagedAttachment ? (
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              {detectedUrls.map((item) => (
-                <SourceBadge key={item.normalizedUrl} source={item.source} compact />
-              ))}
-              {detectedTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono-meta rounded-md px-2 py-0.5 text-[11px]"
-                  style={TAG_STYLE}
-                >
-                  #{tag}
-                </span>
-              ))}
-              {stagedAttachment ? (
-                <div
-                  className="inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-strong)'
-                  }}
-                >
-                  {stagedImageSrc ? (
-                    <img
-                      src={stagedImageSrc}
-                      alt={stagedAttachment.originalName}
-                      className="h-6 w-10 rounded object-cover"
-                    />
-                  ) : null}
-                  <span className="font-mono-meta text-[11px]" style={TEXT_PRIMARY}>
-                    {stagedAttachment.originalName}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setStagedAttachment(null)}
-                    aria-label="Remove staged attachment"
-                    className="inline-flex h-5 w-5 items-center justify-center rounded"
-                    style={TEXT_MUTED}
+                    {/* Compact preset pills for mobile & tablet viewports */}
+                    <div
+                      className="mt-3 flex flex-wrap items-center gap-1.5 lg:hidden"
+                      role="group"
+                      aria-label="Try capture presets"
+                    >
+                      <span className="inline-flex items-center gap-1 text-xs font-medium" style={TEXT_SECONDARY}>
+                        <Sparkle size={12} weight="light" style={ACCENT_TEXT} />
+                        Try preset:
+                      </span>
+                      {CAPTURE_PRESETS.map((preset) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => handleApplyPreset(preset)}
+                          title={preset.hint}
+                          className="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors hover:opacity-95"
+                          style={{
+                            backgroundColor: 'var(--bg-surface)',
+                            borderColor: 'var(--border-subtle)',
+                            color: 'var(--text-primary)'
+                          }}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="mt-3.5">
+                      <label
+                        htmlFor="playground-capture-input"
+                        className="mb-1.5 block text-xs font-medium"
+                        style={TEXT_SECONDARY}
+                      >
+                        Paste any GitHub, Threads, X, or YouTube URL, quote, or #tags
+                      </label>
+                      <textarea
+                        ref={textareaRef}
+                        id="playground-capture-input"
+                        rows={4}
+                        value={draft}
+                        onChange={(e) => {
+                          setDraft(e.target.value)
+                          if (captureError) setCaptureError(null)
+                        }}
+                        onKeyDown={handleTextareaKeyDown}
+                        placeholder="Paste https://github.com/vercel/ai or type a quick note with #tags..."
+                        className="w-full resize-y rounded-xl border px-3.5 py-3 text-sm leading-relaxed placeholder:text-[var(--text-secondary)]"
+                        style={{
+                          backgroundColor: 'var(--bg-canvas)',
+                          borderColor: captureError ? 'var(--danger)' : 'var(--border-strong)',
+                          color: 'var(--text-primary)'
+                        }}
+                      />
+                      {captureError ? (
+                        <p className="mt-1.5 text-xs font-medium" style={DANGER_TEXT_STYLE} role="alert">
+                          {captureError}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {primaryDuplicate ? (
+                      <div
+                        className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5"
+                        style={DUPLICATE_BANNER_STYLE}
+                        role="status"
+                      >
+                        <div className="flex min-w-0 items-center gap-2">
+                          <Warning
+                            size={15}
+                            weight="light"
+                            className="shrink-0"
+                            style={ACCENT_TEXT}
+                          />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold" style={TEXT_PRIMARY}>
+                              Already saved {primaryDuplicate.relativeAge}
+                            </p>
+                            <p className="font-mono-meta truncate text-[11px]" style={TEXT_SECONDARY}>
+                              {primaryDuplicate.normalizedUrl}
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleOpenExisting(primaryDuplicate.noteId)}
+                          className="btn-secondary h-8 px-3 text-xs"
+                        >
+                          <span>Open Existing</span>
+                          <ArrowUpRight size={13} weight="light" />
+                        </button>
+                      </div>
+                    ) : null}
+
+                    {detectedUrls.length > 0 || detectedTags.length > 0 || stagedAttachment ? (
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                        {detectedUrls.map((item) => (
+                          <SourceBadge key={item.normalizedUrl} source={item.source} compact />
+                        ))}
+                        {detectedTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="font-mono-meta rounded-full px-2.5 py-0.5 text-[11px]"
+                            style={TAG_STYLE}
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                        {stagedAttachment ? (
+                          <div
+                            className="inline-flex items-center gap-2 rounded-full border py-1 pr-1.5 pl-2 text-xs"
+                            style={{
+                              backgroundColor: 'var(--bg-surface)',
+                              borderColor: 'var(--border-strong)'
+                            }}
+                          >
+                            {stagedImageSrc ? (
+                              <img
+                                src={stagedImageSrc}
+                                alt={stagedAttachment.originalName}
+                                className="h-5 w-8 rounded-full object-cover"
+                              />
+                            ) : null}
+                            <span className="font-mono-meta text-[11px]" style={TEXT_PRIMARY}>
+                              {stagedAttachment.originalName}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setStagedAttachment(null)}
+                              aria-label="Remove staged attachment"
+                              className="inline-flex h-5 w-5 items-center justify-center rounded-full"
+                              style={TEXT_MUTED}
+                            >
+                              <X size={12} weight="light" />
+                            </button>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <div
+                    className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5"
+                    style={BORDER_SUBTLE}
                   >
-                    <X size={12} weight="light" />
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleToggleSampleAttachment}
+                        className="btn-secondary h-9 px-3.5 text-xs"
+                      >
+                        <Image size={14} weight="light" />
+                        <span>{stagedAttachment ? 'Remove Screenshot' : 'Attach Screenshot'}</span>
+                      </button>
+                      <span className="kbd-cap hidden sm:inline-block">Ctrl+Enter to save</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleSave}
+                      className="btn-primary h-9 px-4 text-xs"
+                    >
+                      <Plus size={14} weight="light" />
+                      <span>{primaryDuplicate ? 'Save Anyway' : 'Save to Inbox'}</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="flex flex-1 flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-4"
+                  style={PRESET_RAIL_STYLE}
+                >
+                  <div className="flex items-center gap-2.5 text-sm" style={TEXT_SECONDARY}>
+                    <BrandMark size={20} />
+                    <span>Quick Capture hidden. Press</span>
+                    <span className="kbd-cap">Ctrl+Shift+Space</span>
+                    <span>or</span>
+                    <span className="kbd-cap">/</span>
+                    <span>to summon.</span>
+                  </div>
+                  <button type="button" onClick={focusCapture} className="btn-primary h-9 px-4 text-xs">
+                    Open Capture
                   </button>
                 </div>
-              ) : null}
-            </div>
-          ) : null}
-
-          <div
-            className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t pt-3"
-            style={BORDER_SUBTLE}
-          >
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleToggleSampleAttachment}
-                className="btn-secondary h-8 px-2.5 text-xs"
-              >
-                <Image size={14} weight="light" />
-                <span>{stagedAttachment ? 'Remove Screenshot' : 'Attach Screenshot'}</span>
-              </button>
-              <span className="kbd-cap hidden sm:inline-block">Ctrl+Enter to save</span>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleSave}
-              className="btn-primary h-9 px-4 text-xs"
+            {/* Right Architectural Preset Launcher & Live Telemetry Rail */}
+            <aside
+              aria-label="Instant capture presets and vault counters"
+              className="hidden rounded-2xl border p-4 lg:col-span-4 lg:flex lg:flex-col lg:justify-between"
+              style={PRESET_RAIL_STYLE}
             >
-              <Plus size={14} weight="light" />
-              <span>{primaryDuplicate ? 'Save Anyway' : 'Save to Inbox'}</span>
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="mx-auto flex max-w-3xl items-center justify-between rounded-2xl border px-4 py-3 surface-card">
-          <div className="flex items-center gap-2.5 text-sm" style={TEXT_SECONDARY}>
-            <BrandMark size={20} />
-            <span>Quick Capture hidden. Press</span>
-            <span className="kbd-cap">Ctrl+Shift+Space</span>
-            <span>or</span>
-            <span className="kbd-cap">/</span>
-            <span>to summon.</span>
-          </div>
-          <button type="button" onClick={focusCapture} className="btn-primary h-8 px-3 text-xs">
-            Open Capture
-          </button>
-        </div>
-      )}
+              <div>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-tight"
+                    style={TEXT_PRIMARY}
+                  >
+                    <Sparkle size={13} weight="light" style={ACCENT_TEXT} />
+                    <span>Instant Capture Presets</span>
+                  </span>
+                  <span className="font-mono-meta text-[10.5px]" style={TEXT_MUTED}>
+                    Click to test
+                  </span>
+                </div>
 
-      {/* Live Mini Masonry Vault (Solid Matte Surface) */}
-      <div className="surface-card relative rounded-2xl p-4 sm:p-5">
-        <div
-          className="flex flex-col gap-3 border-b pb-4 md:flex-row md:items-center md:justify-between"
-          style={BORDER_SUBTLE}
-        >
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Vault views">
-            {VIEW_TABS.map((tab) => {
-              const isActive = view === tab.id
-              const count = counts[tab.id]
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setView(tab.id)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors"
-                  style={isActive ? ACTIVE_TAB_STYLE : INACTIVE_TAB_STYLE}
-                >
-                  {tab.id === 'inbox' ? <Tray size={13} weight="light" /> : null}
-                  {tab.id === 'all' ? <Stack size={13} weight="light" /> : null}
-                  <span>{tab.label}</span>
-                  <span className="font-mono-meta text-[11px] opacity-85">{count}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 sm:w-64 sm:flex-initial">
-              <label htmlFor="playground-vault-search" className="sr-only">
-                Search saved vault notes
-              </label>
-              <MagnifyingGlass
-                size={14}
-                weight="light"
-                className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2"
-                style={TEXT_MUTED}
-              />
-              <input
-                id="playground-vault-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search notes, @handles, #tags..."
-                className="h-8 w-full rounded-lg border pr-7 pl-8 text-xs placeholder:text-[var(--text-secondary)]"
-                style={{
-                  backgroundColor: 'var(--bg-canvas)',
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--text-primary)'
-                }}
-              />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute top-1/2 right-2 -translate-y-1/2"
-                  style={TEXT_MUTED}
-                >
-                  <X size={13} weight="light" />
-                </button>
-              ) : null}
-            </div>
-
-            {!captureOpen ? (
-              <button
-                type="button"
-                onClick={focusCapture}
-                className="btn-secondary h-8 px-2.5 text-xs"
-              >
-                <Plus size={13} weight="light" />
-                <span>Capture</span>
-              </button>
-            ) : null}
-
-            {isDirty ? (
-              <button
-                type="button"
-                onClick={handleResetDemo}
-                className="btn-secondary h-8 px-2.5 text-xs"
-              >
-                <ArrowCounterClockwise size={12} weight="light" />
-                <span>Reset</span>
-              </button>
-            ) : null}
-          </div>
-        </div>
-
-        {activeTag ? (
-          <div className="mt-3 flex items-center gap-2 text-xs" style={TEXT_SECONDARY}>
-            <span>Filtered by tag:</span>
-            <button
-              type="button"
-              onClick={() => setActiveTag(null)}
-              className="font-mono-meta inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]"
-              style={ACTIVE_TAB_STYLE}
-            >
-              <span>#{activeTag}</span>
-              <X size={11} weight="light" />
-            </button>
-          </div>
-        ) : null}
-
-        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
-          <div className="min-w-0 flex-1">
-            {filteredNotes.length > 0 ? (
-              <div className={`playground-masonry ${selectedNote ? 'drawer-open' : ''}`}>
-                {filteredNotes.map((note) => (
-                  <PlaygroundNoteCard
-                    key={note.id}
-                    note={note}
-                    selected={note.id === selectedNoteId}
-                    copied={note.id === copiedNoteId}
-                    onSelect={setSelectedNoteId}
-                    onToggleDone={handleToggleDone}
-                    onTogglePin={handleTogglePin}
-                    onCopy={handleCopy}
-                    onDelete={handleDelete}
-                    onTagClick={handleTagClick}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div
-                className="flex flex-col items-center justify-center rounded-xl border px-6 py-12 text-center"
-                style={{
-                  backgroundColor: 'var(--bg-canvas)',
-                  borderColor: 'var(--border-subtle)'
-                }}
-              >
-                <Tray size={22} weight="light" style={TEXT_MUTED} />
-                <p className="mt-3 text-sm font-semibold" style={TEXT_PRIMARY}>
-                  {query || activeTag ? 'No matching notes found' : 'This view is empty'}
-                </p>
-                <p className="mt-1 max-w-[40ch] text-xs leading-relaxed" style={TEXT_SECONDARY}>
-                  {query || activeTag
-                    ? 'Clear your active filter or switch to All to inspect every saved card.'
-                    : 'Capture a preset link above or switch to All to view archived Done items.'}
-                </p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {query || activeTag ? (
+                <div className="space-y-1.5" role="group" aria-label="Try capture presets">
+                  {CAPTURE_PRESETS.map((preset) => (
                     <button
+                      key={preset.id}
                       type="button"
-                      onClick={() => {
-                        setQuery('')
-                        setActiveTag(null)
-                      }}
-                      className="btn-secondary h-8 px-3 text-xs"
+                      onClick={() => handleApplyPreset(preset)}
+                      className="group flex w-full flex-col gap-0.5 rounded-xl border px-3 py-2 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+                      style={PRESET_ROW_STYLE}
                     >
-                      Clear Filters
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold" style={TEXT_PRIMARY}>
+                          {preset.label}
+                        </span>
+                        <SourceBadge source={preset.source} compact />
+                      </div>
+                      <span className="truncate text-[11px]" style={TEXT_MUTED}>
+                        {preset.hint}
+                      </span>
                     </button>
-                  ) : null}
-                  {view !== 'all' ? (
-                    <button
-                      type="button"
-                      onClick={() => setView('all')}
-                      className="btn-secondary h-8 px-3 text-xs"
-                    >
-                      Show All Notes
-                    </button>
-                  ) : null}
+                  ))}
                 </div>
               </div>
-            )}
-          </div>
 
-          {selectedNote ? (
-            <NoteDetailPanel
-              note={selectedNote}
-              copied={selectedNote.id === copiedNoteId}
-              onClose={() => setSelectedNoteId(null)}
-              onToggleDone={handleToggleDone}
-              onTogglePin={handleTogglePin}
-              onCopy={handleCopy}
-              onDelete={handleDelete}
-            />
-          ) : null}
+              <div
+                className="mt-3.5 grid grid-cols-3 gap-2 border-t pt-3"
+                style={BORDER_SUBTLE}
+              >
+                <div className="rounded-lg px-2 py-1.5 text-center" style={PRESET_ROW_STYLE}>
+                  <div className="font-mono-meta text-sm font-semibold" style={ACCENT_TEXT}>
+                    {counts.inbox}
+                  </div>
+                  <div className="text-[10.5px]" style={TEXT_MUTED}>
+                    Inbox
+                  </div>
+                </div>
+                <div className="rounded-lg px-2 py-1.5 text-center" style={PRESET_ROW_STYLE}>
+                  <div className="font-mono-meta text-sm font-semibold" style={TEXT_PRIMARY}>
+                    {counts.pinned}
+                  </div>
+                  <div className="text-[10.5px]" style={TEXT_MUTED}>
+                    Pinned
+                  </div>
+                </div>
+                <div className="rounded-lg px-2 py-1.5 text-center" style={PRESET_ROW_STYLE}>
+                  <div className="font-mono-meta text-sm font-semibold" style={TEXT_PRIMARY}>
+                    {counts.done}
+                  </div>
+                  <div className="text-[10.5px]" style={TEXT_MUTED}>
+                    Done
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
 
-        {/* Accessible Status Toast with 5-Second Undo Support */}
-        <div
-          role="status"
-          aria-live="polite"
-          className="pointer-events-none fixed right-5 bottom-5 flex justify-end"
-          style={{ zIndex: Z_INDEX.toast }}
-        >
-          {toast ? (
-            <div
-              className="pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-2.5 text-xs font-medium shadow-lg"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-primary)'
-              }}
-            >
-              <span>{toast.message}</span>
-              {toast.undoable && pendingUndo ? (
+        {/* Lower Live Mini Masonry Vault Deck */}
+        <div className="relative p-4 sm:p-6 lg:p-7">
+          <div
+            className="flex flex-col gap-3 border-b pb-4 md:flex-row md:items-center md:justify-between"
+            style={BORDER_SUBTLE}
+          >
+            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Vault views">
+              {VIEW_TABS.map((tab) => {
+                const isActive = view === tab.id
+                const count = counts[tab.id]
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setView(tab.id)}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+                    style={isActive ? ACTIVE_TAB_STYLE : INACTIVE_TAB_STYLE}
+                  >
+                    {tab.id === 'inbox' ? <Tray size={13} weight="light" /> : null}
+                    {tab.id === 'all' ? <Stack size={13} weight="light" /> : null}
+                    <span>{tab.label}</span>
+                    <span className="font-mono-meta text-[11px] opacity-85">{count}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 sm:w-64 sm:flex-initial">
+                <label htmlFor="playground-vault-search" className="sr-only">
+                  Search saved vault notes
+                </label>
+                <MagnifyingGlass
+                  size={14}
+                  weight="light"
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
+                  style={TEXT_MUTED}
+                />
+                <input
+                  id="playground-vault-search"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search notes, @handles, #tags..."
+                  className="h-8 w-full rounded-full border pr-7 pl-8 text-xs placeholder:text-[var(--text-secondary)]"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--border-strong)',
+                    color: 'var(--text-primary)'
+                  }}
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    onClick={() => setQuery('')}
+                    aria-label="Clear search query"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2"
+                    style={TEXT_MUTED}
+                  >
+                    <X size={13} weight="light" />
+                  </button>
+                ) : null}
+              </div>
+
+              {!captureOpen ? (
                 <button
                   type="button"
-                  onClick={handleUndoDelete}
-                  className="font-semibold underline underline-offset-2"
-                  style={ACCENT_TEXT}
+                  onClick={focusCapture}
+                  className="btn-secondary h-8 px-3 text-xs"
                 >
-                  Undo
+                  <Plus size={13} weight="light" />
+                  <span>Capture</span>
+                </button>
+              ) : null}
+
+              {isDirty ? (
+                <button
+                  type="button"
+                  onClick={handleResetDemo}
+                  className="btn-secondary h-8 px-3 text-xs"
+                >
+                  <ArrowCounterClockwise size={12} weight="light" />
+                  <span>Reset</span>
                 </button>
               ) : null}
             </div>
+          </div>
+
+          {activeTag ? (
+            <div className="mt-3 flex items-center gap-2 text-xs" style={TEXT_SECONDARY}>
+              <span>Filtered by tag:</span>
+              <button
+                type="button"
+                onClick={() => setActiveTag(null)}
+                className="font-mono-meta inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px]"
+                style={ACTIVE_TAB_STYLE}
+              >
+                <span>#{activeTag}</span>
+                <X size={11} weight="light" />
+              </button>
+            </div>
           ) : null}
+
+          <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-start">
+            <div className="min-w-0 flex-1">
+              {filteredNotes.length > 0 ? (
+                <div className={`playground-masonry ${selectedNote ? 'drawer-open' : ''}`}>
+                  {filteredNotes.map((note) => (
+                    <PlaygroundNoteCard
+                      key={note.id}
+                      note={note}
+                      selected={note.id === selectedNoteId}
+                      copied={note.id === copiedNoteId}
+                      onSelect={setSelectedNoteId}
+                      onToggleDone={handleToggleDone}
+                      onTogglePin={handleTogglePin}
+                      onCopy={handleCopy}
+                      onDelete={handleDelete}
+                      onTagClick={handleTagClick}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className="flex flex-col items-center justify-center rounded-2xl border px-6 py-12 text-center"
+                  style={{
+                    backgroundColor: 'var(--bg-canvas)',
+                    borderColor: 'var(--border-subtle)'
+                  }}
+                >
+                  <Tray size={22} weight="light" style={TEXT_MUTED} />
+                  <p className="mt-3 text-sm font-semibold" style={TEXT_PRIMARY}>
+                    {query || activeTag ? 'No matching notes found' : 'This view is empty'}
+                  </p>
+                  <p className="mt-1 max-w-[40ch] text-xs leading-relaxed" style={TEXT_SECONDARY}>
+                    {query || activeTag
+                      ? 'Clear your active filter or switch to All to inspect every saved card.'
+                      : 'Capture a preset link above or switch to All to view archived Done items.'}
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    {query || activeTag ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuery('')
+                          setActiveTag(null)
+                        }}
+                        className="btn-secondary h-8 px-3.5 text-xs"
+                      >
+                        Clear Filters
+                      </button>
+                    ) : null}
+                    {view !== 'all' ? (
+                      <button
+                        type="button"
+                        onClick={() => setView('all')}
+                        className="btn-secondary h-8 px-3.5 text-xs"
+                      >
+                        Show All Notes
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {selectedNote ? (
+              <NoteDetailPanel
+                note={selectedNote}
+                copied={selectedNote.id === copiedNoteId}
+                onClose={() => setSelectedNoteId(null)}
+                onToggleDone={handleToggleDone}
+                onTogglePin={handleTogglePin}
+                onCopy={handleCopy}
+                onDelete={handleDelete}
+              />
+            ) : null}
+          </div>
         </div>
+      </DoubleBezel>
+
+      {/* Accessible Status Toast with 5-Second Undo Support (rendered outside overflow-hidden stage) */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="pointer-events-none fixed right-5 bottom-5 flex justify-end"
+        style={{ zIndex: Z_INDEX.toast }}
+      >
+        {toast ? (
+          <div
+            className="pointer-events-auto flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs font-medium shadow-lg"
+            style={{
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text-primary)'
+            }}
+          >
+            <span>{toast.message}</span>
+            {toast.undoable && pendingUndo ? (
+              <button
+                type="button"
+                onClick={handleUndoDelete}
+                className="font-semibold underline underline-offset-2"
+                style={ACCENT_TEXT}
+              >
+                Undo
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
-    </div>
+    </>
   )
 }
