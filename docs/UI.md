@@ -8,8 +8,8 @@ KlipStash pairs **Precision Craft** typography with a **Studio Reading Atmospher
 
 - **Three-Layer Atmospheric Backdrop (`src/components/AtmosphericBackdrop.tsx`):**
   1. Warm radial amber studio spotlights (`--atmo-spotlight-hero`, `--atmo-spotlight-secondary`) behind the Hero Stage, product film, and closing command deck.
-  2. Masked `48px` architectural blueprint grids (`.atmo-grid-pattern`, `.atmo-grid-pattern-lower`) paired with full-height `max-w-7xl` vertical guide rails and `+` crosshair ticks.
-  3. Viewport-fixed `3.2%` SVG fractal-noise film grain (`.film-grain-overlay`, `position: fixed; inset: 0; pointer-events: none`) for subtle physical materiality without scrolling repaints.
+  2. Airy masked `96px` architectural blueprint grid (`.atmo-grid-pattern`) paired with quiet outer `max-w-7xl` vertical guide rails.
+  3. Viewport-fixed `2.6%` SVG fractal-noise film grain (`.film-grain-overlay`, `position: fixed; inset: 0; pointer-events: none`) for subtle physical materiality without scrolling repaints.
 - **Double-Bezel (Doppelrand) Hardware Enclosures (`src/components/DoubleBezel.tsx`):** Major interactive workspaces, the 16:9 Cinema Stage, Bento Scenario cards, Privacy Ledger cards, and the Download Command Deck sit inside nested machined enclosures (`rounded-[2rem]` outer hairline shell `.double-bezel-shell` + concentric inner core `.double-bezel-core` with top specular highlight).
 - **Strict Blur Discipline:** `backdrop-filter` is applied exclusively to sticky/fixed navigation chrome (`.nav-island-glass` and `.mobile-menu-glass`) and never to scrolling containers.
 - **Ultra-Light Iconography:** Standardized across every landing and Remotion component on `@phosphor-icons/react` (`weight="light"`).
@@ -35,8 +35,8 @@ Source of truth: `src/styles/tokens.css`.
 | `--bg-bezel-shell` | `rgba(255, 255, 255, 0.03)` | `rgba(35, 34, 32, 0.035)` | Outer Double-Bezel tray enclosure tint |
 | `--border-bezel-outer` | `rgba(255, 255, 255, 0.085)` | `rgba(35, 34, 32, 0.08)` | Outer Double-Bezel and Floating Nav hairline |
 | `--atmo-spotlight-hero` | `rgba(224, 145, 50, 0.14)` | `rgba(184, 107, 17, 0.10)` | Top radial amber spotlight mesh |
-| `--atmo-grid-line` | `rgba(232, 230, 225, 0.042)` | `rgba(35, 34, 32, 0.055)` | Masked 48px architectural blueprint grid |
-| `--atmo-rail-line` | `rgba(232, 230, 225, 0.065)` | `rgba(35, 34, 32, 0.075)` | Full-height max-w-7xl vertical guide rails |
+| `--atmo-grid-line` | `rgba(232, 230, 225, 0.026)` | `rgba(35, 34, 32, 0.036)` | Masked 96px architectural blueprint grid |
+| `--atmo-rail-line` | `rgba(232, 230, 225, 0.04)` | `rgba(35, 34, 32, 0.048)` | Quiet outer max-w-7xl vertical guide rails |
 | `--border-subtle` | `#2E2E35` | `#DFDCD2` | Inner core and divider hairlines |
 | `--border-strong` | `#3F3F49` | `#CBC6B8` | Active controls, inputs, focus frames |
 | `--text-primary` | `#E8E6E1` | `#232220` | Headings and primary body copy |
@@ -84,12 +84,12 @@ Source of truth: `src/styles/tokens.css`.
 
 | Section / Anchor | Primary Source Files | Features & Interactive Behavior |
 |---|---|---|
-| **Atmospheric Backdrop** | `src/components/AtmosphericBackdrop.tsx`, `src/styles/global.css` | 3-layer Studio Reading backdrop: radial amber spotlight domes, masked 48px architectural blueprint grid + vertical structural rails, and viewport-fixed 3.2% film-grain overlay. |
-| **Floating Fluid Island Navbar** | `src/components/Navbar.tsx`, `src/components/BrandMark.tsx`, `src/components/PillCta.tsx` | Detached `sticky top-4` glass capsule (`rounded-full`), `v1.1` pill, section anchor links, Dark/Light theme switcher, Button-in-Button `Download for Windows` CTA, and mobile 2-line hamburger-to-X morph revealing a staggered full-screen glass menu. |
-| **Centered Hero & Unified Playground Stage** (`#playground`) | `src/components/HeroSection.tsx`, `src/components/QuickCapturePlayground.tsx`, `src/components/DoubleBezel.tsx`, `src/components/SectionEyebrow.tsx` | Centered editorial hero (`V1.1` eyebrow, precision-tracked `H1`, Pill CTAs) flowing into a unified `max-w-7xl` Double-Bezel Desktop Stage combining Spotlight Quick Capture (`col-span-8`), an Instant Capture Presets & Vault Telemetry Rail (`col-span-4`), and the interactive 3-column Masonry Vault + Slide-Over Detail Panel. |
-| **Remotion 1080p60 Cinema Stage** (`#demo-film`) | `src/components/RemotionShowcaseSection.tsx`, `src/components/RemotionPlayerFrame.tsx` | Double-Bezel `16:9` Cinema Stage with code-split `React.lazy` `@remotion/player`, `<Suspense>` poster fallback (`public/media/klipstash-poster.png`), live Dark/Light sync, `initiallyMuted` autoplay with `prefers-reduced-motion` guard, and `rounded-full` chapter-jump controls. |
-| **Real-World Scenarios Bento** (`#scenarios`) | `src/components/ScenarioShowcase.tsx`, `src/components/SmartLinkCard.tsx` | Asymmetric `7/5 + 5/7` Double-Bezel bento grid featuring GitHub Smart Cards, Threads/X login-wall fallback, a Canonical URL Normalization Pipeline inside Live Duplicate Link Guard, and Inbox Triage + 480px Drawer. |
-| **Local-First Privacy & Command Deck Footer** (`#privacy`) | `src/components/PrivacyBackupSection.tsx`, `src/components/DownloadFooter.tsx`, `src/components/RevealOnScroll.tsx` | Sticky left `klipstash-backup.zip` Double-Bezel archive ledger (`Atomic Temp-Swap`, `Zip-Slip Guarded`, `Export .md`), `2x2` Double-Bezel guarantee cards, and radial-lit Download Command Deck with Button-in-Button Pill CTAs. |
+| **Atmospheric Backdrop** | `src/components/AtmosphericBackdrop.tsx`, `src/styles/global.css` | 3-layer Studio Reading backdrop: radial amber spotlight domes, airy masked 96px architectural blueprint grid + quiet outer rails, and viewport-fixed 2.6% film-grain overlay. |
+| **Floating Fluid Island Navbar** | `src/components/Navbar.tsx`, `src/components/BrandMark.tsx`, `src/components/PillCta.tsx` | Detached `sticky top-6` glass capsule (`rounded-full`), generously spaced section anchor links, Dark/Light theme switcher, Button-in-Button `Download for Windows` CTA, and mobile 2-line hamburger-to-X morph revealing a staggered full-screen glass menu. |
+| **Centered Hero & Unified Playground Stage** (`#playground`) | `src/components/HeroSection.tsx`, `src/components/QuickCapturePlayground.tsx`, `src/components/DoubleBezel.tsx`, `src/components/SectionEyebrow.tsx` | Spacious centered editorial hero (`pt-20 md:pt-32`) flowing into a unified `max-w-7xl` Double-Bezel Desktop Stage with minimalist window chrome, a serene centered Spotlight Quick Capture card + single-row preset pills, and a `24px`-gutter 3-column Masonry Vault + Slide-Over Detail Panel. |
+| **Remotion 1080p60 Cinema Stage** (`#demo-film`) | `src/components/RemotionShowcaseSection.tsx`, `src/components/RemotionPlayerFrame.tsx` | Gallery-spaced (`py-28 sm:py-36 md:py-44`) Double-Bezel `16:9` Cinema Stage with code-split `React.lazy` `@remotion/player`, `<Suspense>` poster fallback (`public/media/klipstash-poster.png`), live Dark/Light sync, `initiallyMuted` autoplay with `prefers-reduced-motion` guard, and `rounded-full` chapter-jump controls. |
+| **Real-World Scenarios Bento** (`#scenarios`) | `src/components/ScenarioShowcase.tsx`, `src/components/SmartLinkCard.tsx` | Spacious asymmetric `7/5 + 5/7` Double-Bezel bento grid (`gap-8 lg:gap-10`, `p-7 sm:p-9 lg:p-10`) featuring GitHub Smart Cards, Threads/X login-wall fallback, a clean Canonical URL Normalization Pipeline inside Live Duplicate Link Guard, and Inbox Triage + 480px Drawer. |
+| **Local-First Privacy & Command Deck Footer** (`#privacy`) | `src/components/PrivacyBackupSection.tsx`, `src/components/DownloadFooter.tsx`, `src/components/RevealOnScroll.tsx` | Sticky left `klipstash-backup.zip` Double-Bezel archive ledger paired (`gap-14 lg:gap-20`) with `2x2` Double-Bezel guarantee cards (`gap-7 sm:gap-8`), and a radial-lit Download Command Deck with Button-in-Button Pill CTAs. |
 
 ## 4. Remotion 1080p60 Product Film Storyboard
 
