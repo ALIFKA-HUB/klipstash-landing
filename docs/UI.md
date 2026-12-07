@@ -1,90 +1,102 @@
 # KlipStash Landing Page - UI & Visual System Guide
 
-Complete visual and technical guide for the **KlipStash** landing page, interactive Quick Capture Playground, and 1080p60 Remotion product film (`ALIFKA-HUB/klipstash-landing`). Every screenshot below was captured directly from the production Vite 8 bundle rendered in Chromium at 2x device pixel ratio.
+Complete visual and technical guide for the **KlipStash** landing page, interactive Quick Capture Playground, and 1080p60 Remotion product film (`ALIFKA-HUB/klipstash-landing`, live at `https://klipstash.vercel.app/`). Every screenshot below was captured directly from the production Vite 8 bundle rendered in Chromium at 2x device pixel ratio.
 
-## 1. Visual Language: Studio Reading & Hybrid Surface
+## 1. Visual Language: Studio Reading Atmospheric Blueprint
 
-KlipStash pairs **Precision Craft** typography with a **Hybrid Surface** materiality model:
+KlipStash pairs **Precision Craft** typography with a **Studio Reading Atmospheric Blueprint** system across Obsidian Dark (`#141416`) and Paper Sand Light (`#F4F2EC`), maintaining full visual continuity with the embedded `1080p60` Remotion Player and Windows Desktop App:
 
-- **Subtle Frosted Glass (`--bg-nav-glass`, `--bg-popup-glass`):** Used on the sticky navigation bar and the Spotlight Quick Capture Playground box with hairline `1px` borders and soft backdrop blur so capture controls float cleanly above the reading canvas.
-- **Solid Matte (`.surface-card`):** Used across content sections, Masonry vault cards, scenario bento tiles, and privacy cards to prevent dark-mode halation and preserve warm paper readability in light mode.
+- **Three-Layer Atmospheric Backdrop (`src/components/AtmosphericBackdrop.tsx`):**
+  1. Warm radial amber studio spotlights (`--atmo-spotlight-hero`, `--atmo-spotlight-secondary`) behind the Hero Stage, product film, and closing command deck.
+  2. Masked `48px` architectural blueprint grids (`.atmo-grid-pattern`, `.atmo-grid-pattern-lower`) paired with full-height `max-w-7xl` vertical guide rails and `+` crosshair ticks.
+  3. Viewport-fixed `3.2%` SVG fractal-noise film grain (`.film-grain-overlay`, `position: fixed; inset: 0; pointer-events: none`) for subtle physical materiality without scrolling repaints.
+- **Double-Bezel (Doppelrand) Hardware Enclosures (`src/components/DoubleBezel.tsx`):** Major interactive workspaces, the 16:9 Cinema Stage, Bento Scenario cards, Privacy Ledger cards, and the Download Command Deck sit inside nested machined enclosures (`rounded-[2rem]` outer hairline shell `.double-bezel-shell` + concentric inner core `.double-bezel-core` with top specular highlight).
+- **Strict Blur Discipline:** `backdrop-filter` is applied exclusively to sticky/fixed navigation chrome (`.nav-island-glass` and `.mobile-menu-glass`) and never to scrolling containers.
+- **Ultra-Light Iconography:** Standardized across every landing and Remotion component on `@phosphor-icons/react` (`weight="light"`).
+- **Button-in-Button Pill CTAs (`src/components/PillCta.tsx`):** Fully rounded pill CTAs (`rounded-full`) with nested circular trailing icon wells that shift diagonally on hover with custom cubic-bezier physics (`cubic-bezier(0.32, 0.72, 0, 1)`).
 
 ### Brand Mark ("Clipped Card / Subtle K")
 
 - **Geometry:** Warm Charcoal squircle (`#141416`, border `#2E2E35`), vertical Warm Off-White card monolith (`#E8E6E1`) on the left, and a symmetric 45-degree Muted Amber wedge (`#E09132`) on the right.
 - **Implementation:** `src/components/BrandMark.tsx`, `src/remotion/primitives/AnimatedBrandMark.tsx`, and `public/favicon.svg`.
 
-### Studio Reading Color Tokens
+### Studio Reading & Atmospheric Color Tokens
 
 Source of truth: `src/styles/tokens.css`.
 
 | CSS Token | Studio Dark (`data-theme="dark"`) | Paper Light (`data-theme="light"`) | UI Role |
 |---|---|---|---|
 | `--bg-canvas` | `#141416` | `#F4F2EC` | Main page canvas (anti-halation charcoal / warm paper) |
-| `--bg-surface` | `#1C1C20` | `#FBFBF9` | Section cards, Masonry cards, drawer, control bar |
-| `--bg-subtle` | `#242429` | `#EAE7DF` | Tag chips, smart link cards, hover backgrounds |
-| `--bg-elevated` | `#242429` | `#FFFFFF` | Elevated controls, undo toast, floating dialogs |
-| `--bg-popup-glass` | `rgba(24, 24, 28, 0.86)` | `rgba(251, 251, 249, 0.88)` | Frosted glass Spotlight Quick Capture box |
-| `--bg-nav-glass` | `rgba(20, 20, 22, 0.86)` | `rgba(244, 242, 236, 0.86)` | Sticky frosted glass navigation bar |
-| `--border-subtle` | `#2E2E35` | `#DFDCD2` | Hairline `1px` card and divider borders |
-| `--border-strong` | `#3F3F49` | `#CBC6B8` | Active borders, modals, focus frames |
+| `--bg-surface` | `#1C1C20` | `#FBFBF9` | Double-Bezel core surfaces, Masonry cards, drawer, control bar |
+| `--bg-subtle` | `#242429` | `#EAE7DF` | Tag chips, recessed trays, hover backgrounds |
+| `--bg-elevated` | `#242429` | `#FFFFFF` | Spotlight capture deck, undo toast, elevated controls |
+| `--bg-nav-glass` | `rgba(24, 24, 28, 0.76)` | `rgba(251, 251, 249, 0.78)` | Floating Fluid Island sticky pill navbar |
+| `--bg-mobile-menu` | `rgba(20, 20, 22, 0.90)` | `rgba(244, 242, 236, 0.92)` | Full-screen mobile staggered glass menu overlay |
+| `--bg-bezel-shell` | `rgba(255, 255, 255, 0.03)` | `rgba(35, 34, 32, 0.035)` | Outer Double-Bezel tray enclosure tint |
+| `--border-bezel-outer` | `rgba(255, 255, 255, 0.085)` | `rgba(35, 34, 32, 0.08)` | Outer Double-Bezel and Floating Nav hairline |
+| `--atmo-spotlight-hero` | `rgba(224, 145, 50, 0.14)` | `rgba(184, 107, 17, 0.10)` | Top radial amber spotlight mesh |
+| `--atmo-grid-line` | `rgba(232, 230, 225, 0.042)` | `rgba(35, 34, 32, 0.055)` | Masked 48px architectural blueprint grid |
+| `--atmo-rail-line` | `rgba(232, 230, 225, 0.065)` | `rgba(35, 34, 32, 0.075)` | Full-height max-w-7xl vertical guide rails |
+| `--border-subtle` | `#2E2E35` | `#DFDCD2` | Inner core and divider hairlines |
+| `--border-strong` | `#3F3F49` | `#CBC6B8` | Active controls, inputs, focus frames |
 | `--text-primary` | `#E8E6E1` | `#232220` | Headings and primary body copy |
 | `--text-secondary` | `#9F9DA6` | `#65635D` | Subtext, descriptions, navigation labels |
-| `--text-muted` | `#72707A` | `#8A867E` | Timestamps, domains, keycap hints |
+| `--text-muted` | `#72707A` | `#8A867E` | Timestamps, domains, keycap hints, crosshairs |
 | `--accent` | `#E09132` | `#B86B11` | Muted Amber brand accent |
-| `--accent-soft` | `rgba(224, 145, 50, 0.14)` | `rgba(184, 107, 17, 0.12)` | Active pills and Duplicate Guard banner tint |
+| `--accent-soft` | `rgba(224, 145, 50, 0.14)` | `rgba(184, 107, 17, 0.12)` | Active pills, icon wells, and Duplicate Guard tint |
 | `--accent-text` | `#EBB063` | `#9A570B` | High-contrast amber text |
-| `--btn-primary-bg` / `-fg` | `#E09132` / `#141416` (7.20:1) | `#9A570B` / `#FBFBF9` (5.45:1) | WCAG AA primary CTA buttons |
+| `--btn-primary-bg` / `-fg` | `#E09132` / `#141416` (7.20:1) | `#9A570B` / `#FBFBF9` (5.45:1) | WCAG AA primary Pill CTA buttons |
 | `--danger` | `#E26D6D` | `#C43D3D` | Delete actions and validation errors |
 
 ### Offline Typography & Corner Radius Scale
 
 - **UI & Reading Font:** `Plus Jakarta Sans Variable` (`@fontsource-variable/plus-jakarta-sans`), bundled locally with zero external font requests.
-- **Technical & Metadata Font:** `JetBrains Mono Variable` (`@fontsource-variable/jetbrains-mono`) for `<kbd>` keycaps, GitHub stars, domains, timecodes, and backup tree paths.
-- **Radius Scale:** `rounded-md` (`6px`) for badges and keycaps, `rounded-lg` (`8px`) for inputs and buttons, `rounded-xl` (`12px`) for Smart Link Cards, and `rounded-2xl` (`16px`) for Spotlight boxes, Vault cards, and Bento tiles.
+- **Technical & Metadata Font:** `JetBrains Mono Variable` (`@fontsource-variable/jetbrains-mono`) for `<kbd>` keycaps, section indices, GitHub stars, canonical URL keys, timecodes, and backup tree paths.
+- **Radius Scale:** `rounded-full` (`9999px`) for Floating Island Navbar, Pill CTAs, Eyebrow markers, keycaps, filter tabs, and film chapter controls; `rounded-xl` / `rounded-2xl` (`12px-16px`) for recessed trays and Smart Link Cards; concentric `rounded-[2rem]` (`32px`) outer shell + `calc(2rem - 0.5rem)` (`24px`) inner core for all Double-Bezel enclosures.
 
 ## 2. Visual Walkthrough (Dark, Paper Light & Mobile)
 
-### Hero & Interactive Quick Capture Playground (Dark Default)
+### Hero & Unified Double-Bezel Desktop Stage (Dark Default)
 
-![Landing Page Hero and Interactive Quick Capture Playground in Studio Reading Dark Mode](./screenshots/landing-hero-dark.png)
+![Landing Page Hero, Floating Fluid Island Navbar, Atmospheric Blueprint Backdrop, and Unified Double-Bezel Desktop Stage in Studio Reading Dark Mode](./screenshots/landing-hero-dark.png)
 
-### Hero & Interactive Quick Capture Playground (Paper Sand Light)
+### Hero & Unified Double-Bezel Desktop Stage (Paper Sand Light)
 
-![Landing Page Hero and Interactive Quick Capture Playground in Paper Sand Light Mode](./screenshots/landing-hero-light.png)
+![Landing Page Hero and Unified Double-Bezel Desktop Stage in Paper Sand Light Mode](./screenshots/landing-hero-light.png)
 
 ### Mobile Responsive Viewport (390x844)
 
-![Landing Page Mobile Viewport at 390x844 showing single-column collapse and zero horizontal overflow](./screenshots/landing-mobile-dark.png)
+![Landing Page Mobile Viewport at 390x844 showing single-column collapse, Floating Island Navbar with morph menu toggle, and zero horizontal overflow](./screenshots/landing-mobile-dark.png)
 
-### 1080p60 Remotion Product Film Showcase
+### 1080p60 Remotion Product Film Cinema Stage
 
-![Remotion 1080p60 Interactive Showcase with Play controls, timecode, and 5-chapter scrubber bar](./screenshots/landing-remotion-dark.png)
+![Remotion 1080p60 Interactive Showcase framed inside a Double-Bezel Cinema Stage with rounded-full Play controls, timecode, and 5-chapter scrubber bar](./screenshots/landing-remotion-dark.png)
 
-### Real-World Scenarios Asymmetric Bento Grid
+### Real-World Scenarios Asymmetric Double-Bezel Bento Grid
 
-![Real-World Scenarios Bento Grid highlighting GitHub Smart Cards, Threads Fallback, Duplicate Guard, and Vault Triage](./screenshots/landing-scenarios-dark.png)
+![Real-World Scenarios Double-Bezel Bento Grid highlighting GitHub Smart Cards, Threads Fallback, Canonical URL Normalization Pipeline in Live Duplicate Guard, and Vault Triage](./screenshots/landing-scenarios-dark.png)
 
-### Local-First Privacy, Backup Archive Tree & Download Footer
+### Local-First Privacy Architectural Ledger
 
-![Local-First Privacy guarantees, SQLite backup archive tree, and Windows Portable Download Footer](./screenshots/landing-privacy-footer-dark.png)
+![Local-First Privacy Double-Bezel Ledger showing klipstash-backup.zip archive verification chips and 2x2 hardware guarantee cards](./screenshots/landing-privacy-footer-dark.png)
 
 ## 3. Section & Component Inventory
 
 | Section / Anchor | Primary Source Files | Features & Interactive Behavior |
 |---|---|---|
-| **Sticky Navbar** | `src/components/Navbar.tsx`, `src/components/BrandMark.tsx` | Brand mark, section anchor links (`Playground`, `Demo Film`, `Scenarios`, `Privacy`), Dark/Light theme switcher, and `Download for Windows` CTA to GitHub Releases. |
-| **Hero & Quick Capture Playground** (`#playground`) | `src/components/HeroSection.tsx`, `src/components/QuickCapturePlayground.tsx`, `src/components/SmartLinkCard.tsx`, `src/components/SourceBadge.tsx` | Live browser simulation: `Ctrl+Shift+Space` or `/` focuses Spotlight capture, 5 interactive presets (`GitHub Repo`, `Duplicate URL`, `Threads Quote`, `YouTube Talk`, `Screenshot Clip`), real-time URL / `#tag` / duplicate detection, `Inbox / All / Done / Pinned` triage, search, 1-click Copy, 5-second Undo Delete, and Slide-Over Detail Drawer. |
-| **Remotion 1080p60 Showcase** (`#demo-film`) | `src/components/RemotionShowcaseSection.tsx`, `src/components/RemotionPlayerFrame.tsx` | Code-split `React.lazy` `@remotion/player` chunk with `<Suspense>` poster fallback (`public/media/klipstash-poster.png`), live Dark/Light theme sync, `initiallyMuted` autoplay with `prefers-reduced-motion` guard, timecode readout, timeline scrub bar, and 5 chapter-jump buttons seeking past incoming transitions. |
-| **Real-World Scenarios** (`#scenarios`) | `src/components/ScenarioShowcase.tsx` | Asymmetric `7/5 + 5/7` bento grid demonstrating GitHub REST API smart cards, Threads/X login-wall fallback cards, Live Duplicate Link Guard, and Inbox Triage + Smart Clamp + 480px Drawer. |
-| **Local-First Privacy & Footer** (`#privacy`) | `src/components/PrivacyBackupSection.tsx`, `src/components/DownloadFooter.tsx` | Archive tree preview of `klipstash-backup.zip` (`vault.db`, `attachments/`, `manifest.json`), four local-first privacy guarantees, and final Windows 10/11 x64 Portable `.exe` download section. |
+| **Atmospheric Backdrop** | `src/components/AtmosphericBackdrop.tsx`, `src/styles/global.css` | 3-layer Studio Reading backdrop: radial amber spotlight domes, masked 48px architectural blueprint grid + vertical structural rails, and viewport-fixed 3.2% film-grain overlay. |
+| **Floating Fluid Island Navbar** | `src/components/Navbar.tsx`, `src/components/BrandMark.tsx`, `src/components/PillCta.tsx` | Detached `sticky top-4` glass capsule (`rounded-full`), `v1.1` pill, section anchor links, Dark/Light theme switcher, Button-in-Button `Download for Windows` CTA, and mobile 2-line hamburger-to-X morph revealing a staggered full-screen glass menu. |
+| **Centered Hero & Unified Playground Stage** (`#playground`) | `src/components/HeroSection.tsx`, `src/components/QuickCapturePlayground.tsx`, `src/components/DoubleBezel.tsx`, `src/components/SectionEyebrow.tsx` | Centered editorial hero (`V1.1` eyebrow, precision-tracked `H1`, Pill CTAs) flowing into a unified `max-w-7xl` Double-Bezel Desktop Stage combining Spotlight Quick Capture (`col-span-8`), an Instant Capture Presets & Vault Telemetry Rail (`col-span-4`), and the interactive 3-column Masonry Vault + Slide-Over Detail Panel. |
+| **Remotion 1080p60 Cinema Stage** (`#demo-film`) | `src/components/RemotionShowcaseSection.tsx`, `src/components/RemotionPlayerFrame.tsx` | Double-Bezel `16:9` Cinema Stage with code-split `React.lazy` `@remotion/player`, `<Suspense>` poster fallback (`public/media/klipstash-poster.png`), live Dark/Light sync, `initiallyMuted` autoplay with `prefers-reduced-motion` guard, and `rounded-full` chapter-jump controls. |
+| **Real-World Scenarios Bento** (`#scenarios`) | `src/components/ScenarioShowcase.tsx`, `src/components/SmartLinkCard.tsx` | Asymmetric `7/5 + 5/7` Double-Bezel bento grid featuring GitHub Smart Cards, Threads/X login-wall fallback, a Canonical URL Normalization Pipeline inside Live Duplicate Link Guard, and Inbox Triage + 480px Drawer. |
+| **Local-First Privacy & Command Deck Footer** (`#privacy`) | `src/components/PrivacyBackupSection.tsx`, `src/components/DownloadFooter.tsx`, `src/components/RevealOnScroll.tsx` | Sticky left `klipstash-backup.zip` Double-Bezel archive ledger (`Atomic Temp-Swap`, `Zip-Slip Guarded`, `Export .md`), `2x2` Double-Bezel guarantee cards, and radial-lit Download Command Deck with Button-in-Button Pill CTAs. |
 
 ## 4. Remotion 1080p60 Product Film Storyboard
 
 Composition source: `src/remotion/timeline.ts`, `src/remotion/KlipStashLaunchFilm.tsx`, and `src/remotion/Root.tsx`.
 
-- **Format:** `1920x1080` @ `60fps`, total `1080` frames (`18.00s`), `TRANSITION_FRAMES = 18` (`0.30s` TransitionSeries overlap across 4 cuts).
-- **Motion Contract:** Strictly frame-driven via `useCurrentFrame()`, `interpolate()`, and `spring()` with zero CSS transitions or CSS keyframe animations inside `src/remotion/**`.
+- **Format:** `1920x1080` @ `60fps`, total `1080` frames (`18.00s`), `TRANSITION_FRAMES = 18` (`0.30s` TransitionSeries overlap across 4 cuts). Also registers `KlipStashVerticalReel` (`1080x1920`) and `KlipStashSquareCut` (`1080x1080`) social cuts under `Social/`.
+- **Motion Contract:** Strictly frame-driven via `useCurrentFrame()`, `interpolate()`, and `spring()` with zero CSS transitions or CSS keyframe animations inside `src/remotion/**`, using unified `@phosphor-icons/react` (`weight="light"`) iconography.
 - **Theme Parity:** Both `KlipStashLaunchFilm` (Studio Dark) and `KlipStashLaunchFilmLight` (Paper Sand Light) are registered in `src/remotion/Root.tsx` and synced live with the landing page theme toggle.
 
 | Chapter | Scene Component | Duration | Start / Seek Frame | Visual Highlights |
@@ -95,8 +107,9 @@ Composition source: `src/remotion/timeline.ts`, `src/remotion/KlipStashLaunchFil
 | **4 Vault** | `src/remotion/scenes/VaultTriageScene.tsx` | 252f (4.2s) | `618` / `636` | Masonry Vault `Inbox -> Done` triage transition and 480px Slide-Over Detail Drawer reveal |
 | **5 Privacy** | `src/remotion/scenes/LocalPrivacyOutroScene.tsx` | 228f (3.8s) | `852` / `870` | Local SQLite WASM `vault.db` + portable `.zip` backup architecture and closing brand lockup |
 
-## 5. Accessibility & Motion Standards
+## 5. Accessibility, Performance & Motion Standards
 
-- **Reduced Motion:** `RemotionPlayerFrame` reads `(prefers-reduced-motion: reduce)` and pauses initial autoplay when enabled, while keeping manual Play, Replay, and chapter seek controls active.
-- **Reduced Transparency:** Frosted glass surfaces fall back to crisp solid surfaces when `(prefers-reduced-transparency: reduce)` is active.
-- **Keyboard & Screen Reader Support:** All interactive controls preserve high-contrast `:focus-visible` outlines, explicit `aria-label` / `aria-pressed` states, and `aria-live="polite"` Playground feedback announcements.
+- **GPU-Safe Choreography:** `RevealOnScroll` animates exclusively `transform` and `opacity` via native `IntersectionObserver` with `cubic-bezier(0.32, 0.72, 0, 1)` (trigger-once, SSR-safe).
+- **Reduced Motion:** `RevealOnScroll` reveals immediately without translation when `(prefers-reduced-motion: reduce)` is active, and `RemotionPlayerFrame` pauses initial autoplay while keeping manual Play, Replay, and chapter seek controls active.
+- **Reduced Transparency:** Floating Island Navbar and mobile menu glass overlays fall back to solid `var(--bg-surface)` when `(prefers-reduced-transparency: reduce)` is active.
+- **Keyboard & Screen Reader Support:** All interactive controls preserve high-contrast `:focus-visible` outlines, explicit `aria-label` / `aria-expanded` / `aria-pressed` states, `Escape` closing for the mobile menu and detail drawer, and `aria-live="polite"` Playground feedback announcements.
