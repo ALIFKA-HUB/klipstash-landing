@@ -4,6 +4,23 @@ Marketing landing page, live in-browser Quick Capture Playground, and interactiv
 
 - Desktop App Repository: https://github.com/ALIFKA-HUB/klipstash
 - Latest Windows Portable Release: https://github.com/ALIFKA-HUB/klipstash/releases/latest
+- Complete UI & Remotion Visual Guide: [docs/UI.md](docs/UI.md)
+
+## Visual Showcase
+
+### Hero & Live Quick Capture Playground (Studio Reading Dark)
+
+![KlipStash Landing Hero and Quick Capture Playground](docs/screenshots/landing-hero-dark.png)
+
+### 1080p60 Remotion Product Film Showcase
+
+![KlipStash 1080p60 Remotion Interactive Showcase](docs/screenshots/landing-remotion-dark.png)
+
+### Real-World Research Scenarios Bento
+
+![KlipStash Real-World Scenarios Bento Grid](docs/screenshots/landing-scenarios-dark.png)
+
+See [docs/UI.md](docs/UI.md) for Paper Sand Light mode, 390x844 mobile viewport screenshots, local-first backup archive views, full CSS token tables, and the 5-chapter Remotion 1080p60 storyboard.
 
 ## Key Features
 
