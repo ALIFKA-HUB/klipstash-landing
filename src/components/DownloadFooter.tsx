@@ -3,8 +3,15 @@ import { DownloadSimple, GitBranch } from '@phosphor-icons/react'
 import { EXTERNAL_URLS } from '../types'
 import { getSafeExternalUrl } from '../utils/parsers'
 import { BrandMark } from './BrandMark'
+import { DoubleBezel } from './DoubleBezel'
+import { PillExternalLink } from './PillCta'
+import { RevealOnScroll } from './RevealOnScroll'
+import { SectionEyebrow } from './SectionEyebrow'
 
-const BORDER_SUBTLE_STYLE: CSSProperties = { borderColor: 'var(--border-subtle)' }
+const COMMAND_DECK_STYLE: CSSProperties = {
+  backgroundImage:
+    'radial-gradient(ellipse 68% 95% at 88% 15%, var(--accent-soft) 0%, transparent 72%)'
+}
 const FOOTER_ROW_STYLE: CSSProperties = {
   borderColor: 'var(--border-subtle)',
   color: 'var(--text-secondary)'
@@ -16,53 +23,52 @@ const TEXT_MUTED_STYLE: CSSProperties = { color: 'var(--text-muted)' }
 const RELEASES_URL = getSafeExternalUrl(EXTERNAL_URLS.releases) ?? EXTERNAL_URLS.releases
 const REPO_URL = getSafeExternalUrl(EXTERNAL_URLS.repo) ?? EXTERNAL_URLS.repo
 
-/** Final Windows portable download CTA band and Studio Reading footer. */
+/** Final radial-lit Double-Bezel Windows download command deck and architectural colophon. */
 export const DownloadFooter = memo(function DownloadFooter(): ReactElement {
   return (
-    <footer
-      className="mx-auto w-full max-w-7xl border-t px-4 pt-16 pb-12 sm:px-6 md:pt-20 lg:px-8"
-      style={BORDER_SUBTLE_STYLE}
-    >
-      <div className="surface-card rounded-2xl p-8 md:p-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-[54ch]">
-            <h2
-              className="text-2xl font-bold tracking-tight sm:text-3xl"
-              style={TEXT_PRIMARY_STYLE}
-            >
-              Ready for faster daily capture?
-            </h2>
-            <p className="mt-2.5 text-base leading-relaxed" style={TEXT_SECONDARY_STYLE}>
-              Download the Windows 10/11 x64 portable .exe from GitHub Releases. No installer or
-              account required.
-            </p>
-          </div>
+    <footer className="mx-auto w-full max-w-7xl px-4 pt-12 pb-16 sm:px-6 md:pt-16 md:pb-20 lg:px-8">
+      <RevealOnScroll>
+        <DoubleBezel
+          coreClassName="relative overflow-hidden p-8 sm:p-10 md:p-12"
+          coreStyle={COMMAND_DECK_STYLE}
+        >
+          <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-[54ch]">
+              <SectionEyebrow index="05" label="Windows 10 and 11 portable" />
+              <h2
+                className="mt-4 text-3xl font-bold tracking-[-0.03em] sm:text-4xl"
+                style={TEXT_PRIMARY_STYLE}
+              >
+                Ready for faster daily capture?
+              </h2>
+              <p className="mt-3 text-base leading-relaxed" style={TEXT_SECONDARY_STYLE}>
+                Download the Windows 10/11 x64 portable .exe from GitHub Releases. No installer or
+                account required.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={RELEASES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary h-11 px-5 text-sm"
-            >
-              <DownloadSimple size={16} weight="light" className="shrink-0" aria-hidden="true" />
-              <span>Download for Windows</span>
-            </a>
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary h-11 px-4 text-sm"
-            >
-              <GitBranch size={16} weight="light" className="shrink-0" aria-hidden="true" />
-              <span>View on GitHub</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3.5">
+              <PillExternalLink
+                href={EXTERNAL_URLS.releases}
+                label="Download for Windows"
+                variant="primary"
+                size="md"
+                icon={<DownloadSimple size={15} weight="light" aria-hidden="true" />}
+              />
+              <PillExternalLink
+                href={EXTERNAL_URLS.repo}
+                label="View on GitHub"
+                variant="secondary"
+                size="md"
+                icon={<GitBranch size={15} weight="light" aria-hidden="true" />}
+              />
+            </div>
           </div>
-        </div>
-      </div>
+        </DoubleBezel>
+      </RevealOnScroll>
 
       <div
-        className="mt-10 flex flex-col items-start justify-between gap-4 border-t pt-6 text-sm sm:flex-row sm:items-center"
+        className="mt-12 flex flex-col items-start justify-between gap-4 border-t pt-6 text-sm sm:flex-row sm:items-center"
         style={FOOTER_ROW_STYLE}
       >
         <div className="flex items-center gap-2.5">
@@ -80,7 +86,7 @@ export const DownloadFooter = memo(function DownloadFooter(): ReactElement {
             href={RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] hover:underline"
+            className="text-[var(--text-secondary)] transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-[var(--text-primary)] hover:underline"
           >
             GitHub Releases
           </a>
@@ -88,7 +94,7 @@ export const DownloadFooter = memo(function DownloadFooter(): ReactElement {
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] hover:underline"
+            className="text-[var(--text-secondary)] transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:text-[var(--text-primary)] hover:underline"
           >
             Source Repository
           </a>
