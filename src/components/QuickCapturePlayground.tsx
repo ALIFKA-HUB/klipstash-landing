@@ -107,18 +107,14 @@ const CHROME_BAR_STYLE: CSSProperties = {
 const COMMAND_DECK_STYLE: CSSProperties = {
   borderColor: 'var(--border-subtle)',
   backgroundImage:
-    'radial-gradient(ellipse 72% 95% at 50% 0%, var(--accent-soft) 0%, transparent 76%)'
+    'radial-gradient(ellipse 68% 92% at 50% 0%, var(--accent-soft) 0%, transparent 74%)'
 }
-const PRESET_RAIL_STYLE: CSSProperties = {
+const PRESET_CHIP_STYLE: CSSProperties = {
   backgroundColor: 'var(--bg-canvas)',
-  borderColor: 'var(--border-subtle)'
-}
-const PRESET_ROW_STYLE: CSSProperties = {
-  backgroundColor: 'var(--bg-surface)',
-  borderColor: 'var(--border-subtle)'
+  borderColor: 'var(--border-subtle)',
+  color: 'var(--text-secondary)'
 }
 const WINDOW_DOT_STYLE: CSSProperties = { backgroundColor: 'var(--border-strong)' }
-const LIVE_DOT_STYLE: CSSProperties = { backgroundColor: 'var(--accent)' }
 
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
@@ -169,8 +165,8 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
   const extraImagesCount = Math.max(0, imageAttachments.length - 1)
   const visibleLinks = note.links.slice(0, 2)
   const extraLinksCount = Math.max(0, note.links.length - 2)
-  const visibleTags = note.tags.slice(0, 3)
-  const extraTagsCount = Math.max(0, note.tags.length - 3)
+  const visibleTags = note.tags.slice(0, 2)
+  const extraTagsCount = Math.max(0, note.tags.length - 2)
   const displayBody = getDisplayBody(note.body)
 
   const handleOpen = useCallback((): void => {
@@ -212,14 +208,14 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
   return (
     <article
       onClick={handleOpen}
-      className="playground-masonry-item cursor-pointer rounded-xl border p-3.5 transition-colors"
+      className="playground-masonry-item cursor-pointer rounded-2xl border p-5 transition-colors sm:p-6"
       style={{
         backgroundColor: 'var(--bg-canvas)',
         borderColor: selected ? 'var(--accent)' : 'var(--border-subtle)',
         boxShadow: selected ? '0 0 0 1px var(--accent)' : undefined
       }}
     >
-      <div className="mb-2.5 flex items-center justify-between gap-2">
+      <div className="mb-3.5 flex items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {note.links[0] ? (
             <SourceBadge source={note.links[0].source} compact />
@@ -291,7 +287,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
       </button>
 
       {visibleLinks.length > 0 ? (
-        <div className="mt-2.5 space-y-2">
+        <div className="mt-3.5 space-y-2.5">
           {visibleLinks.map((link) => (
             <SmartLinkCard key={link.id} link={link} compact />
           ))}
@@ -304,7 +300,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
       ) : null}
 
       {visibleTags.length > 0 ? (
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
           {visibleTags.map((tag) => (
             <button
               key={tag}
@@ -313,7 +309,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
                 e.stopPropagation()
                 onTagClick(tag)
               }}
-              className="font-mono-meta rounded-md px-1.5 py-0.5 text-[11px] transition-colors hover:opacity-90"
+              className="font-mono-meta rounded-full px-2.5 py-0.5 text-[11px] transition-colors hover:opacity-90"
               style={TAG_STYLE}
             >
               #{tag}
@@ -328,16 +324,16 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
       ) : null}
 
       <div
-        className="mt-3 flex items-center justify-between gap-2 border-t pt-2.5"
+        className="mt-4 flex items-center justify-between gap-2 border-t pt-3.5"
         style={BORDER_SUBTLE}
       >
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleDoneClick}
             aria-label={note.status === 'done' ? 'Move note back to Inbox' : 'Mark note Done'}
             title={note.status === 'done' ? 'Move to Inbox' : 'Mark Done'}
-            className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium transition-colors"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors"
             style={note.status === 'done' ? ACTIVE_TAB_STYLE : TAG_STYLE}
           >
             {note.status === 'done' ? (
@@ -358,7 +354,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
             onClick={handleCopyClick}
             aria-label={note.links[0] ? 'Copy primary link URL' : 'Copy note text'}
             title={note.links[0] ? 'Copy primary URL' : 'Copy note text'}
-            className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium transition-colors"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium transition-colors"
             style={copied ? ACTIVE_TAB_STYLE : TAG_STYLE}
           >
             {copied ? (
@@ -375,13 +371,13 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
           </button>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handlePinClick}
             aria-label={note.pinned ? 'Unpin note' : 'Pin note'}
             title={note.pinned ? 'Unpin' : 'Pin'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full opacity-75 transition-opacity hover:opacity-100"
             style={note.pinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
           >
             <PushPin size={12} weight="light" />
@@ -391,7 +387,7 @@ const PlaygroundNoteCard = memo(function PlaygroundNoteCard({
             onClick={handleDeleteClick}
             aria-label="Delete note"
             title="Delete (5s Undo)"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full opacity-75 transition-opacity hover:opacity-100"
             style={TAG_STYLE}
           >
             <Trash size={12} weight="light" />
@@ -860,350 +856,254 @@ export function QuickCapturePlayground({
   return (
     <>
       <DoubleBezel className={className} coreClassName="overflow-hidden">
-        {/* Top Machined Desktop Workspace Chrome Strip */}
+        {/* Minimalist Window Chrome Strip */}
         <div
-          className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6"
+          className="flex items-center justify-between gap-4 border-b px-6 py-4 sm:px-8"
           style={CHROME_BAR_STYLE}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <span className="hidden items-center gap-1.5 sm:inline-flex" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full" style={WINDOW_DOT_STYLE} />
               <span className="h-2.5 w-2.5 rounded-full" style={WINDOW_DOT_STYLE} />
               <span className="h-2.5 w-2.5 rounded-full" style={WINDOW_DOT_STYLE} />
             </span>
-            <BrandMark size={19} />
             <span className="text-xs font-semibold tracking-tight sm:text-[13px]" style={TEXT_PRIMARY}>
               KlipStash Workspace
             </span>
-            <span className="kbd-cap">Interactive Sandbox</span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="kbd-cap hidden md:inline-block">Ctrl+Shift+Space</span>
-            <span className="kbd-cap hidden sm:inline-block">/ to focus</span>
-            <span
-              className="font-mono-meta inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px]"
-              style={PRESET_ROW_STYLE}
-            >
-              <span className="h-1.5 w-1.5 rounded-full" style={LIVE_DOT_STYLE} aria-hidden="true" />
-              <span style={TEXT_SECONDARY}>vault.db</span>
-            </span>
-          </div>
+          <span className="kbd-cap">Ctrl+Shift+Space</span>
         </div>
 
-        {/* Upper Command Deck: Spotlight Quick Capture + Instant Presets Rail */}
-        <div className="border-b p-4 sm:p-6 lg:p-7" style={COMMAND_DECK_STYLE}>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
-            <div className="flex flex-col lg:col-span-8">
-              {captureOpen ? (
-                <div className="spotlight-glass flex flex-1 flex-col rounded-2xl p-4 sm:p-5">
-                  <div className="flex flex-1 flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <BrandMark size={20} />
-                        <span className="text-sm font-semibold tracking-tight" style={TEXT_PRIMARY}>
-                          Spotlight Quick Capture
-                        </span>
-                        <span className="kbd-cap">Live Parser</span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setCapturePinned((prev) => !prev)}
-                          aria-pressed={capturePinned}
-                          aria-label={capturePinned ? 'Unpin quick capture window' : 'Pin quick capture window'}
-                          title={capturePinned ? 'Pinned on top' : 'Pin window'}
-                          className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors"
-                          style={capturePinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
-                        >
-                          <PushPin size={12} weight="light" />
-                          <span className="hidden sm:inline">{capturePinned ? 'Pinned' : 'Pin'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setCaptureOpen(false)}
-                          aria-label="Hide Spotlight Quick Capture"
-                          title="Hide popup"
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full"
-                          style={TAG_STYLE}
-                        >
-                          <X size={13} weight="light" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Compact preset pills for mobile & tablet viewports */}
-                    <div
-                      className="mt-3 flex flex-wrap items-center gap-1.5 lg:hidden"
-                      role="group"
-                      aria-label="Try capture presets"
-                    >
-                      <span className="inline-flex items-center gap-1 text-xs font-medium" style={TEXT_SECONDARY}>
-                        <Sparkle size={12} weight="light" style={ACCENT_TEXT} />
-                        Try preset:
-                      </span>
-                      {CAPTURE_PRESETS.map((preset) => (
-                        <button
-                          key={preset.id}
-                          type="button"
-                          onClick={() => handleApplyPreset(preset)}
-                          title={preset.hint}
-                          className="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors hover:opacity-95"
-                          style={{
-                            backgroundColor: 'var(--bg-surface)',
-                            borderColor: 'var(--border-subtle)',
-                            color: 'var(--text-primary)'
-                          }}
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="mt-3.5 flex flex-1 flex-col">
-                      <label
-                        htmlFor="playground-capture-input"
-                        className="mb-1.5 block text-xs font-medium"
-                        style={TEXT_SECONDARY}
-                      >
-                        Paste any GitHub, Threads, X, or YouTube URL, quote, or #tags
-                      </label>
-                      <textarea
-                        ref={textareaRef}
-                        id="playground-capture-input"
-                        rows={4}
-                        value={draft}
-                        onChange={(e) => {
-                          setDraft(e.target.value)
-                          if (captureError) setCaptureError(null)
-                        }}
-                        onKeyDown={handleTextareaKeyDown}
-                        placeholder="Paste https://github.com/vercel/ai or type a quick note with #tags..."
-                        className="min-h-[120px] w-full flex-1 resize-y rounded-xl border px-3.5 py-3 text-sm leading-relaxed placeholder:text-[var(--text-secondary)] lg:min-h-[180px]"
-                        style={{
-                          backgroundColor: 'var(--bg-canvas)',
-                          borderColor: captureError ? 'var(--danger)' : 'var(--border-strong)',
-                          color: 'var(--text-primary)'
-                        }}
-                      />
-                      {captureError ? (
-                        <p className="mt-1.5 text-xs font-medium" style={DANGER_TEXT_STYLE} role="alert">
-                          {captureError}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    {primaryDuplicate ? (
-                      <div
-                        className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5"
-                        style={DUPLICATE_BANNER_STYLE}
-                        role="status"
-                      >
-                        <div className="flex min-w-0 items-center gap-2">
-                          <Warning
-                            size={15}
-                            weight="light"
-                            className="shrink-0"
-                            style={ACCENT_TEXT}
-                          />
-                          <div className="min-w-0">
-                            <p className="text-xs font-semibold" style={TEXT_PRIMARY}>
-                              Already saved {primaryDuplicate.relativeAge}
-                            </p>
-                            <p className="font-mono-meta truncate text-[11px]" style={TEXT_SECONDARY}>
-                              {primaryDuplicate.normalizedUrl}
-                            </p>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handleOpenExisting(primaryDuplicate.noteId)}
-                          className="btn-secondary h-8 px-3 text-xs"
-                        >
-                          <span>Open Existing</span>
-                          <ArrowUpRight size={13} weight="light" />
-                        </button>
-                      </div>
-                    ) : null}
-
-                    {detectedUrls.length > 0 || detectedTags.length > 0 || stagedAttachment ? (
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        {detectedUrls.map((item) => (
-                          <SourceBadge key={item.normalizedUrl} source={item.source} compact />
-                        ))}
-                        {detectedTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="font-mono-meta rounded-full px-2.5 py-0.5 text-[11px]"
-                            style={TAG_STYLE}
-                          >
-                            #{tag}
-                          </span>
-                        ))}
-                        {stagedAttachment ? (
-                          <div
-                            className="inline-flex items-center gap-2 rounded-full border py-1 pr-1.5 pl-2 text-xs"
-                            style={{
-                              backgroundColor: 'var(--bg-surface)',
-                              borderColor: 'var(--border-strong)'
-                            }}
-                          >
-                            {stagedImageSrc ? (
-                              <img
-                                src={stagedImageSrc}
-                                alt={stagedAttachment.originalName}
-                                className="h-5 w-8 rounded-full object-cover"
-                              />
-                            ) : null}
-                            <span className="font-mono-meta text-[11px]" style={TEXT_PRIMARY}>
-                              {stagedAttachment.originalName}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setStagedAttachment(null)}
-                              aria-label="Remove staged attachment"
-                              className="inline-flex h-5 w-5 items-center justify-center rounded-full"
-                              style={TEXT_MUTED}
-                            >
-                              <X size={12} weight="light" />
-                            </button>
-                          </div>
-                        ) : null}
-                      </div>
-                    ) : null}
+        {/* Calm Centered Spotlight Quick Capture Stage */}
+        <div className="border-b px-5 py-8 sm:px-10 sm:py-12" style={COMMAND_DECK_STYLE}>
+          <div className="mx-auto w-full max-w-3xl">
+            {captureOpen ? (
+              <div className="spotlight-glass rounded-2xl p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <BrandMark size={20} />
+                    <span className="text-sm font-semibold tracking-tight" style={TEXT_PRIMARY}>
+                      Spotlight Quick Capture
+                    </span>
                   </div>
 
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCapturePinned((prev) => !prev)}
+                      aria-pressed={capturePinned}
+                      aria-label={capturePinned ? 'Unpin quick capture window' : 'Pin quick capture window'}
+                      title={capturePinned ? 'Pinned on top' : 'Pin window'}
+                      className="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors"
+                      style={capturePinned ? PIN_ACTIVE_STYLE : TAG_STYLE}
+                    >
+                      <PushPin size={12} weight="light" />
+                      <span className="hidden sm:inline">{capturePinned ? 'Pinned' : 'Pin'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCaptureOpen(false)}
+                      aria-label="Hide Spotlight Quick Capture"
+                      title="Hide popup"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full"
+                      style={TAG_STYLE}
+                    >
+                      <X size={13} weight="light" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <label htmlFor="playground-capture-input" className="sr-only">
+                    Paste any GitHub, Threads, X, or YouTube URL, quote, or #tags
+                  </label>
+                  <textarea
+                    ref={textareaRef}
+                    id="playground-capture-input"
+                    rows={3}
+                    value={draft}
+                    onChange={(e) => {
+                      setDraft(e.target.value)
+                      if (captureError) setCaptureError(null)
+                    }}
+                    onKeyDown={handleTextareaKeyDown}
+                    placeholder="Paste https://github.com/vercel/ai or type a quick note with #tags..."
+                    className="w-full resize-y rounded-xl border px-4 py-3.5 text-sm leading-relaxed placeholder:text-[var(--text-secondary)]"
+                    style={{
+                      backgroundColor: 'var(--bg-canvas)',
+                      borderColor: captureError ? 'var(--danger)' : 'var(--border-strong)',
+                      color: 'var(--text-primary)'
+                    }}
+                  />
+                  {captureError ? (
+                    <p className="mt-2 text-xs font-medium" style={DANGER_TEXT_STYLE} role="alert">
+                      {captureError}
+                    </p>
+                  ) : null}
+                </div>
+
+                {primaryDuplicate ? (
                   <div
-                    className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5"
-                    style={BORDER_SUBTLE}
+                    className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3"
+                    style={DUPLICATE_BANNER_STYLE}
+                    role="status"
                   >
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={handleToggleSampleAttachment}
-                        className="btn-secondary h-9 px-3.5 text-xs"
-                      >
-                        <Image size={14} weight="light" />
-                        <span>{stagedAttachment ? 'Remove Screenshot' : 'Attach Screenshot'}</span>
-                      </button>
-                      <span className="kbd-cap hidden sm:inline-block">Ctrl+Enter to save</span>
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <Warning
+                        size={15}
+                        weight="light"
+                        className="shrink-0"
+                        style={ACCENT_TEXT}
+                      />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold" style={TEXT_PRIMARY}>
+                          Already saved {primaryDuplicate.relativeAge}
+                        </p>
+                        <p className="font-mono-meta truncate text-[11px]" style={TEXT_SECONDARY}>
+                          {primaryDuplicate.normalizedUrl}
+                        </p>
+                      </div>
                     </div>
 
                     <button
                       type="button"
-                      onClick={handleSave}
-                      className="btn-primary h-9 px-4 text-xs"
+                      onClick={() => handleOpenExisting(primaryDuplicate.noteId)}
+                      className="btn-secondary h-8 px-3 text-xs"
                     >
-                      <Plus size={14} weight="light" />
-                      <span>{primaryDuplicate ? 'Save Anyway' : 'Save to Inbox'}</span>
+                      <span>Open Existing</span>
+                      <ArrowUpRight size={13} weight="light" />
                     </button>
                   </div>
-                </div>
-              ) : (
-                <div
-                  className="flex flex-1 flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-4"
-                  style={PRESET_RAIL_STYLE}
-                >
-                  <div className="flex items-center gap-2.5 text-sm" style={TEXT_SECONDARY}>
-                    <BrandMark size={20} />
-                    <span>Quick Capture hidden. Press</span>
-                    <span className="kbd-cap">Ctrl+Shift+Space</span>
-                    <span>or</span>
-                    <span className="kbd-cap">/</span>
-                    <span>to summon.</span>
+                ) : null}
+
+                {detectedUrls.length > 0 || detectedTags.length > 0 || stagedAttachment ? (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {detectedUrls.map((item) => (
+                      <SourceBadge key={item.normalizedUrl} source={item.source} compact />
+                    ))}
+                    {detectedTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono-meta rounded-full px-2.5 py-0.5 text-[11px]"
+                        style={TAG_STYLE}
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                    {stagedAttachment ? (
+                      <div
+                        className="inline-flex items-center gap-2 rounded-full border py-1 pr-1.5 pl-2 text-xs"
+                        style={{
+                          backgroundColor: 'var(--bg-surface)',
+                          borderColor: 'var(--border-strong)'
+                        }}
+                      >
+                        {stagedImageSrc ? (
+                          <img
+                            src={stagedImageSrc}
+                            alt={stagedAttachment.originalName}
+                            className="h-5 w-8 rounded-full object-cover"
+                          />
+                        ) : null}
+                        <span className="font-mono-meta text-[11px]" style={TEXT_PRIMARY}>
+                          {stagedAttachment.originalName}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setStagedAttachment(null)}
+                          aria-label="Remove staged attachment"
+                          className="inline-flex h-5 w-5 items-center justify-center rounded-full"
+                          style={TEXT_MUTED}
+                        >
+                          <X size={12} weight="light" />
+                        </button>
+                      </div>
+                    ) : null}
                   </div>
-                  <button type="button" onClick={focusCapture} className="btn-primary h-9 px-4 text-xs">
-                    Open Capture
+                ) : null}
+
+                <div
+                  className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+                  style={BORDER_SUBTLE}
+                >
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleToggleSampleAttachment}
+                      className="btn-secondary h-9 px-3.5 text-xs"
+                    >
+                      <Image size={14} weight="light" />
+                      <span>{stagedAttachment ? 'Remove Screenshot' : 'Attach Screenshot'}</span>
+                    </button>
+                    <span className="kbd-cap hidden sm:inline-block">Ctrl+Enter to save</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleSave}
+                    className="btn-primary h-9 px-4 text-xs"
+                  >
+                    <Plus size={14} weight="light" />
+                    <span>{primaryDuplicate ? 'Save Anyway' : 'Save to Inbox'}</span>
                   </button>
                 </div>
-              )}
-            </div>
-
-            {/* Right Architectural Preset Launcher & Live Telemetry Rail */}
-            <aside
-              aria-label="Instant capture presets and vault counters"
-              className="hidden rounded-2xl border p-4 lg:col-span-4 lg:flex lg:flex-col lg:justify-between"
-              style={PRESET_RAIL_STYLE}
-            >
-              <div>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-tight"
-                    style={TEXT_PRIMARY}
-                  >
-                    <Sparkle size={13} weight="light" style={ACCENT_TEXT} />
-                    <span>Instant Capture Presets</span>
-                  </span>
-                  <span className="font-mono-meta text-[10.5px]" style={TEXT_MUTED}>
-                    Click to test
-                  </span>
-                </div>
-
-                <div className="space-y-1.5" role="group" aria-label="Try capture presets">
-                  {CAPTURE_PRESETS.map((preset) => (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => handleApplyPreset(preset)}
-                      className="group flex w-full flex-col gap-0.5 rounded-xl border px-3 py-1.5 text-left transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
-                      style={PRESET_ROW_STYLE}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold" style={TEXT_PRIMARY}>
-                          {preset.label}
-                        </span>
-                        <SourceBadge source={preset.source} compact />
-                      </div>
-                      <span className="truncate text-[11px]" style={TEXT_MUTED}>
-                        {preset.hint}
-                      </span>
-                    </button>
-                  ))}
-                </div>
               </div>
-
+            ) : (
               <div
-                className="mt-3.5 grid grid-cols-3 gap-2 border-t pt-3"
-                style={BORDER_SUBTLE}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border px-6 py-4"
+                style={PRESET_CHIP_STYLE}
               >
-                <div className="rounded-lg px-2 py-1.5 text-center" style={PRESET_ROW_STYLE}>
-                  <div className="font-mono-meta text-sm font-semibold" style={ACCENT_TEXT}>
-                    {counts.inbox}
-                  </div>
-                  <div className="text-[10.5px]" style={TEXT_MUTED}>
-                    Inbox
-                  </div>
+                <div className="flex items-center gap-2.5 text-sm" style={TEXT_SECONDARY}>
+                  <BrandMark size={20} />
+                  <span>Quick Capture hidden. Press</span>
+                  <span className="kbd-cap">Ctrl+Shift+Space</span>
+                  <span>or</span>
+                  <span className="kbd-cap">/</span>
+                  <span>to summon.</span>
                 </div>
-                <div className="rounded-lg px-2 py-1.5 text-center" style={PRESET_ROW_STYLE}>
-                  <div className="font-mono-meta text-sm font-semibold" style={TEXT_PRIMARY}>
-                    {counts.pinned}
-                  </div>
-                  <div className="text-[10.5px]" style={TEXT_MUTED}>
-                    Pinned
-                  </div>
-                </div>
-                <div className="rounded-lg px-2 py-1.5 text-center" style={PRESET_ROW_STYLE}>
-                  <div className="font-mono-meta text-sm font-semibold" style={TEXT_PRIMARY}>
-                    {counts.done}
-                  </div>
-                  <div className="text-[10.5px]" style={TEXT_MUTED}>
-                    Done
-                  </div>
-                </div>
+                <button type="button" onClick={focusCapture} className="btn-primary h-9 px-4 text-xs">
+                  Open Capture
+                </button>
               </div>
-            </aside>
+            )}
+
+            {/* Quiet single-row preset strip */}
+            <div
+              className="mt-6 flex flex-wrap items-center justify-center gap-2.5"
+              role="group"
+              aria-label="Try capture presets"
+            >
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-medium"
+                style={TEXT_MUTED}
+              >
+                <Sparkle size={12} weight="light" style={ACCENT_TEXT} />
+                <span>Try:</span>
+              </span>
+              {CAPTURE_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => handleApplyPreset(preset)}
+                  title={preset.hint}
+                  className="rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  style={PRESET_CHIP_STYLE}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Lower Live Mini Masonry Vault Deck */}
-        <div className="relative p-4 sm:p-6 lg:p-7">
+        <div className="relative px-5 py-8 sm:px-10 sm:py-12">
           <div
-            className="flex flex-col gap-3 border-b pb-4 md:flex-row md:items-center md:justify-between"
+            className="flex flex-col gap-4 border-b pb-6 md:flex-row md:items-center md:justify-between"
             style={BORDER_SUBTLE}
           >
-            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Vault views">
+            <div className="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Vault views">
               {VIEW_TABS.map((tab) => {
                 const isActive = view === tab.id
                 const count = counts[tab.id]
@@ -1214,7 +1114,7 @@ export function QuickCapturePlayground({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setView(tab.id)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
                     style={isActive ? ACTIVE_TAB_STYLE : INACTIVE_TAB_STYLE}
                   >
                     {tab.id === 'inbox' ? <Tray size={13} weight="light" /> : null}
@@ -1226,15 +1126,15 @@ export function QuickCapturePlayground({
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative flex-1 sm:w-64 sm:flex-initial">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative flex-1 sm:w-72 sm:flex-initial">
                 <label htmlFor="playground-vault-search" className="sr-only">
                   Search saved vault notes
                 </label>
                 <MagnifyingGlass
                   size={14}
                   weight="light"
-                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2"
+                  className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2"
                   style={TEXT_MUTED}
                 />
                 <input
@@ -1243,7 +1143,7 @@ export function QuickCapturePlayground({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search notes, @handles, #tags..."
-                  className="h-8 w-full rounded-full border pr-7 pl-8 text-xs placeholder:text-[var(--text-secondary)]"
+                  className="h-9 w-full rounded-full border pr-8 pl-9 text-xs placeholder:text-[var(--text-secondary)]"
                   style={{
                     backgroundColor: 'var(--bg-canvas)',
                     borderColor: 'var(--border-strong)',
@@ -1255,7 +1155,7 @@ export function QuickCapturePlayground({
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search query"
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2"
+                    className="absolute top-1/2 right-3 -translate-y-1/2"
                     style={TEXT_MUTED}
                   >
                     <X size={13} weight="light" />
@@ -1267,7 +1167,7 @@ export function QuickCapturePlayground({
                 <button
                   type="button"
                   onClick={focusCapture}
-                  className="btn-secondary h-8 px-3 text-xs"
+                  className="btn-secondary h-9 px-3.5 text-xs"
                 >
                   <Plus size={13} weight="light" />
                   <span>Capture</span>
@@ -1278,7 +1178,7 @@ export function QuickCapturePlayground({
                 <button
                   type="button"
                   onClick={handleResetDemo}
-                  className="btn-secondary h-8 px-3 text-xs"
+                  className="btn-secondary h-9 px-3.5 text-xs"
                 >
                   <ArrowCounterClockwise size={12} weight="light" />
                   <span>Reset</span>
@@ -1288,7 +1188,7 @@ export function QuickCapturePlayground({
           </div>
 
           {activeTag ? (
-            <div className="mt-3 flex items-center gap-2 text-xs" style={TEXT_SECONDARY}>
+            <div className="mt-4 flex items-center gap-2 text-xs" style={TEXT_SECONDARY}>
               <span>Filtered by tag:</span>
               <button
                 type="button"
@@ -1302,7 +1202,7 @@ export function QuickCapturePlayground({
             </div>
           ) : null}
 
-          <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-start">
+          <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-start">
             <div className="min-w-0 flex-1">
               {filteredNotes.length > 0 ? (
                 <div className={`playground-masonry ${selectedNote ? 'drawer-open' : ''}`}>
