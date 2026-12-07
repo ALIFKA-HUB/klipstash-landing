@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { AtmosphericBackdrop } from '../src/components/AtmosphericBackdrop'
 import { DoubleBezel } from '../src/components/DoubleBezel'
+import { Navbar } from '../src/components/Navbar'
 import { PillButton, PillExternalLink } from '../src/components/PillCta'
 import { RevealOnScroll } from '../src/components/RevealOnScroll'
 import { SectionEyebrow } from '../src/components/SectionEyebrow'
@@ -96,5 +97,21 @@ describe('High-end haptic UI primitives', () => {
 
     expect(html).toContain('reveal-on-scroll')
     expect(html).toContain('Scroll Reveal Content')
+  })
+
+  it('renders Floating Island Navbar with preserved theme labels and mobile menu controls', () => {
+    const darkHtml = renderToStaticMarkup(
+      createElement(Navbar, { theme: 'dark', onToggleTheme: () => {} })
+    )
+    expect(darkHtml).toContain('nav-island-glass')
+    expect(darkHtml).toContain('rounded-full')
+    expect(darkHtml).toContain('aria-label="Switch to paper light theme"')
+    expect(darkHtml).toContain('aria-controls="mobile-nav-overlay"')
+    expect(darkHtml).toContain('aria-expanded="false"')
+
+    const lightHtml = renderToStaticMarkup(
+      createElement(Navbar, { theme: 'light', onToggleTheme: () => {} })
+    )
+    expect(lightHtml).toContain('aria-label="Switch to obsidian dark theme"')
   })
 })
