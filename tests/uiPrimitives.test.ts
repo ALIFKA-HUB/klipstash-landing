@@ -3,6 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { AtmosphericBackdrop } from '../src/components/AtmosphericBackdrop'
 import { DoubleBezel } from '../src/components/DoubleBezel'
+import { createInitialDemoNotes } from '../src/data/demoNotes'
+import { InboxList } from '../src/components/InboxList'
+import { HeroSection } from '../src/components/HeroSection'
+import { QuickCapturePlayground } from '../src/components/QuickCapturePlayground'
+import { PrivacyBackupSection } from '../src/components/PrivacyBackupSection'
+import { DownloadFooter } from '../src/components/DownloadFooter'
+import { RemotionShowcaseSection } from '../src/components/RemotionShowcaseSection'
 import { Navbar } from '../src/components/Navbar'
 import { PillButton, PillExternalLink } from '../src/components/PillCta'
 import { RevealOnScroll } from '../src/components/RevealOnScroll'
@@ -100,12 +107,12 @@ describe('High-end haptic UI primitives', () => {
     expect(html).toContain('Scroll Reveal Content')
   })
 
-  it('renders Floating Island Navbar with preserved theme labels and mobile menu controls', () => {
+  it('renders sticky Navbar with preserved theme labels and mobile menu controls', () => {
     const darkHtml = renderToStaticMarkup(
       createElement(Navbar, { theme: 'dark', onToggleTheme: () => {} })
     )
-    expect(darkHtml).toContain('nav-island-glass')
-    expect(darkHtml).toContain('rounded-full')
+    expect(darkHtml).toContain('site-header')
+    expect(darkHtml).toContain('href="#scenarios"')
     expect(darkHtml).toContain('aria-label="Switch to paper light theme"')
     expect(darkHtml).toContain('aria-controls="mobile-nav-overlay"')
     expect(darkHtml).toContain('aria-expanded="false"')
@@ -116,14 +123,48 @@ describe('High-end haptic UI primitives', () => {
     expect(lightHtml).toContain('aria-label="Switch to obsidian dark theme"')
   })
 
-  it('renders ScenarioShowcase with 4 Double-Bezel cards and URL canonicalizer pipeline', () => {
-    const html = renderToStaticMarkup(createElement(ScenarioShowcase))
-    const shellCount = (html.match(/data-double-bezel="shell"/g) ?? []).length
+  it('puts the empty capture field before the inbox without download links', () => {
+    const html = renderToStaticMarkup(createElement(HeroSection, { children: createElement(QuickCapturePlayground) }))
+    expect(html).toContain('One shortcut to capture it all.')
+    expect(html).toContain('Paste a link, quote, or note...')
+    expect(html).not.toContain('Download for Windows')
+    expect(html.indexOf('<textarea')).toBeLessThan(html.indexOf('Vault views'))
+  })
 
-    expect(shellCount).toBe(4)
-    expect(html).toContain('Raw Clipboard')
-    expect(html).toContain('Canonical Key')
-    expect(html).toContain('Stripped:')
-    expect(html).not.toMatch(/[\u2013\u2014]/)
+  it('renders three compact inbox rows without an open drawer', () => {
+    const html = renderToStaticMarkup(createElement(QuickCapturePlayground))
+    expect(html.match(/class="inbox-row"/g)).toHaveLength(3)
+    expect(html).not.toContain('Note detail preview')
+  })
+
+  it('highlights only the saved ID even with a pinned row above it', () => {
+    const notes = createInitialDemoNotes()
+    const html = renderToStaticMarkup(createElement(InboxList, {
+      notes, highlightedNoteId: notes[1].id, onSelect: () => {}
+    }))
+    expect(html.match(/data-highlighted="true"/g)).toHaveLength(1)
+    expect(html.indexOf('data-highlighted="true"')).toBeGreaterThan(html.indexOf('vercel/ai'))
+  })
+
+  it('presents four feature tabs with Smart Links active', () => {
+    const html = renderToStaticMarkup(createElement(ScenarioShowcase))
+    expect(html.match(/role="tab"/g)).toHaveLength(4)
+    expect(html).toContain('aria-labelledby="tab-smart-links"')
+    expect(html.match(/aria-selected="true"/g)).toHaveLength(1)
+    expect(html).not.toContain('data-double-bezel')
+  })
+
+  it('keeps the film in a single frame', () => {
+    const html = renderToStaticMarkup(createElement(RemotionShowcaseSection, { theme: 'dark' }))
+    expect(html).toContain('See the whole workflow.')
+    expect(html).not.toContain('data-double-bezel')
+  })
+
+  it('keeps backup details and the final download link without card wrappers', () => {
+    const html = renderToStaticMarkup(createElement(PrivacyBackupSection)) + renderToStaticMarkup(createElement(DownloadFooter))
+    expect(html).toContain('vault.db')
+    expect(html).toContain('Ready to stash?')
+    expect(html).toContain('Download for Windows')
+    expect(html).not.toContain('data-double-bezel')
   })
 })

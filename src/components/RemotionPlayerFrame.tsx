@@ -13,7 +13,6 @@ import {
 import { Player, type CallbackListener, type PlayerRef } from '@remotion/player'
 import { ArrowCounterClockwise, Pause, Play } from '@phosphor-icons/react'
 import type { Theme } from '../types'
-import { DoubleBezel } from './DoubleBezel'
 import { KlipStashLaunchFilm } from '../remotion/KlipStashLaunchFilm'
 import {
   FILM_CHAPTERS,
@@ -222,7 +221,7 @@ const PlayerControlBar = memo(function PlayerControlBar({
             onClick={handleReplay}
             aria-label="Replay product film from start"
             title="Replay from start"
-            className="btn-secondary h-9 w-9 p-0"
+            className="btn-secondary h-11 w-11 p-0"
           >
             <ArrowCounterClockwise size={14} weight="light" aria-hidden="true" />
           </button>
@@ -310,7 +309,7 @@ export const RemotionPlayerFrame = memo(function RemotionPlayerFrame({
   const inputProps = useMemo(() => ({ theme }), [theme])
 
   return (
-    <DoubleBezel coreClassName="overflow-hidden" coreStyle={VIEWPORT_BG_STYLE}>
+    <div className="film-frame" style={VIEWPORT_BG_STYLE}>
       <div className="relative w-full overflow-hidden">
         <Player
           ref={playerRef}
@@ -321,6 +320,11 @@ export const RemotionPlayerFrame = memo(function RemotionPlayerFrame({
           durationInFrames={TOTAL_FRAMES}
           inputProps={inputProps}
           autoPlay={!prefersReducedMotion}
+          showPosterWhenUnplayed={prefersReducedMotion}
+          renderPoster={() => (
+            <img src={`${import.meta.env.BASE_URL}media/klipstash-poster.png`}
+              alt="KlipStash Quick Capture preview" className="h-full w-full object-cover" />
+          )}
           initiallyMuted
           loop
           clickToPlay
@@ -332,7 +336,7 @@ export const RemotionPlayerFrame = memo(function RemotionPlayerFrame({
         playerRef={playerRef}
         initialPlaying={!prefersReducedMotion}
       />
-    </DoubleBezel>
+    </div>
   )
 })
 

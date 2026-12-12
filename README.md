@@ -20,15 +20,15 @@ Marketing landing page, live in-browser Quick Capture Playground, and interactiv
 
 ![KlipStash 1080p60 Remotion Interactive Showcase](docs/screenshots/landing-remotion-dark.png)
 
-### Real-World Research Scenarios Bento
+### Interactive Feature Preview
 
-![KlipStash Real-World Scenarios Bento Grid](docs/screenshots/landing-scenarios-dark.png)
+![KlipStash Smart Links feature preview](docs/screenshots/landing-scenarios-dark.png)
 
 See [docs/UI.md](docs/UI.md) for Paper Sand Light mode, 390x844 mobile viewport screenshots, local-first backup archive views, full CSS token tables, and the 5-chapter Remotion 1080p60 storyboard.
 
 ## Key Features
 
-- **Interactive Quick Capture Playground:** Try KlipStash directly in the browser with client-side URL detection, inline `#tag` extraction, GitHub repository smart cards, login-wall resilient Threads `@handle` cards, normalized Duplicate Link Guard alerts, adaptive Masonry vault triage (`Inbox` / `Done` / `Pinned`), and a slide-over detail drawer.
+- **Interactive Quick Capture Playground:** Try KlipStash directly in the browser with client-side URL detection, inline `#tag` extraction, GitHub repository smart cards, login-wall resilient Threads `@handle` cards, normalized Duplicate Link Guard alerts, a compact Inbox (`Inbox` / `All` / `Done` / `Pinned`), and a slide-over detail drawer.
 - **1080p60 Remotion Product Film (`#demo-film`):** Five-scene Full HD (`1920x1080`, `60fps`, `1080` frames / `18.00s`) showcase built with Remotion 4 (`4.0.548`) and embedded via a lazy code-split `@remotion/player` chunk (`RemotionPlayerFrame`). Includes live Dark / Paper Light theme synchronization, muted autoplay with `prefers-reduced-motion` support, interactive timeline scrubbing, and five chapter-jump buttons that seek cleanly past incoming transitions.
 - **Studio Reading Dark & Paper Sand Light Themes:** Eye-comfort Obsidian Charcoal dark default paired with Paper Sand light parity and offline bundled variable fonts (`@fontsource-variable/plus-jakarta-sans` and `@fontsource-variable/jetbrains-mono`).
 
